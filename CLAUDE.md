@@ -10,7 +10,13 @@ Web personal de **Álvaro Ayuso**, percusionista y músico electrónico (Logroñ
 - Formato sobrio, sin florituras.
 
 ## Estructura del repo
-- `index.html` — todo el sitio (HTML + CSS dentro de `<style>` + un `<script>` de scroll-reveal). Pendiente: separar CSS y JS a archivos propios.
+- `index.html` — el HTML del sitio: una sola página larga con secciones ancladas.
+- `styles.css` — todo el CSS.
+- `main.js` — todo el JS: navegación entre secciones, scroll-reveal, velo del vídeo de
+  fondo, carga diferida de los vídeos y el cambio ES/EN (los textos en español viven aquí,
+  en el objeto `const ES`). **Va al final del `<body>` y sin `async` ni `defer`**: construye
+  el diccionario de inglés leyendo el DOM al cargar, así que si se mueve al `<head>` el
+  diccionario sale vacío y la web se queda en blanco al pulsar EN.
 - `images/` — fotos optimizadas (~2000px, calidad 82).
 - `video/parawebvideo-web.mp4` — vídeo textural del hero (mudo, en loop).
 - `DESIGN.md` — **sistema de diseño. Léelo SIEMPRE antes de tocar estilo.**
@@ -76,7 +82,7 @@ Idioma actual: **inglés**. Secciones, en orden:
       entonces vuelven a entrar, y con año.
 - [ ] Incrustar los vídeos de YouTube reales (Álvaro dará las URLs) sustituyendo los enlaces "Watch on YouTube". Vídeos conocidos: Manta, Tom Cage, ELEVATOR IMPRO (Marianito), Bulería de cactus (Páramo), SoL Trailer (Tibor), improvisación del set híbrido, directo de gin Joan (Joan Guinjoan).
 - [ ] Sección **Agenda**: lista de conciertos desde un JSON editable a mano (fecha, lugar, ciudad, enlace). Aún no añadida.
-- [ ] Separar CSS y JS de `index.html` a `styles.css` y `main.js`.
+- [x] ~~Separar CSS y JS de `index.html` a `styles.css` y `main.js`~~ — hecho el 27 ago 2026.
 - [ ] Auto-alojar Hanken Grotesk (`.woff2` + `@font-face`) en vez de depender de Google Fonts.
 - [ ] Extraer **color de acento** de un fotograma del vídeo de San Leonardo.
 - [ ] Decidir idioma definitivo (solo ES vs bilingüe ES/EN).
