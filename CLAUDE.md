@@ -34,9 +34,10 @@ Web personal de **Álvaro Ayuso**, percusionista y músico electrónico (Logroñ
 Idioma actual: **inglés**. Secciones, en orden:
 1. **Hero** — vídeo de fondo en loop + nombre "Álvaro Ayuso" + rol.
 2. **Galería** — fotos en columnas (masonry) que aparecen al hacer scroll.
-3. **Work** — dos bloques: **Compositions** (Tom Cage, Manta, Early Experiments) ·
-   **Improvisation** (Hybrid Percussion Set). Dos obras por fila.
-4. **Projects · Collaborations** — Marianito Rojo; Páramo 26005; Duo with Tibor Kovács.
+3. **Work** — mosaico de obras (SaintLeo, Tom Cage, Manta, Early Experiments): casillas con
+   fotograma y título en VT323; al pulsar se abre la ficha debajo de la fila (ver abajo).
+4. **Projects** — rack de módulos (bloque `.rk-*`), con el Hybrid Percussion Set ya dentro.
+4b. **Agenda** — Próximos en pads y Pasados en cinta de cassette (ver abajo).
 5. **Media** — rejilla de vídeos + prensa y press kit.
 5. **About** — bio en inglés.
 6. **Contact** — email + enlaces (YouTube, Instagram, Bandcamp).
@@ -75,22 +76,82 @@ Idioma actual: **inglés**. Secciones, en orden:
   «mi práctica», «en tiempo real» a todas horas). Al añadir texto nuevo, redactar en cada
   idioma, no traducir.
 
+## Fichas de programa (dic 2026)
+*Piñas, platos y patches* y *SaintLeo* llevan texto largo (3–4 párrafos), así que no caben en la
+rejilla de dos obras por fila: usan la clase **`.project--lead`**, que ocupa las dos columnas con
+texto a la izquierda y foto (o vídeo) a la derecha. Los párrafos van dentro de un
+`<div class="project-text" data-i18n="…">`, no sueltos: con el subgrid de `.project`, cada párrafo
+ocuparía una fila y se desalinearía con la obra de al lado. Claves i18n: `pp.*` (Piñas) y `sl.*`
+(SaintLeo), con `.m` para la línea de formación y `.p` para el cuerpo.
+
+## Bio (dic 2026)
+Las cuatro versiones (corta y larga, en los dos idiomas) se sustituyeron el 8 dic 2026 por las que
+dio Álvaro. Cambios de fondo: ahora se presenta como **percusionista, compositor y artista sonoro**
+(antes no decía compositor); aparece la idea de que **su software lee la forma de tocar** para
+transformar el sonido en directo (clasificando cada golpe); los programas propios se describen como
+proyectos que **construye como un todo**, encargando obras a otros compositores que encajen en el
+concepto. Datos nuevos: beca de la **Fundación Coralma** y beca de la **XLII Muestra de Arte Joven
+en La Rioja**, y un proyecto nuevo, **¿Coincidencia?**, instalación sonora de máquinas
+independientes movidas cada una por una forma distinta de azar. *El silencio de Valvanera* pasa a
+**estrenado en noviembre de 2026**, ya no en futuro. Sale de la lista de festivales **À la pièce
+Dance Festival (Biel)**.
+Los textos van en `index.html` (inglés, en `.bio-short` y `.bio-long`) y en el objeto `BIO_ES` de
+`main.js` (español). Los títulos de obra van en `<em>`.
+
+## Agenda (dic 2026, diseño V1)
+- Los conciertos **no se escriben en el HTML**: están en la lista `CONCIERTOS` al principio de
+  `main.js` (fecha ISO `inicio`, `fin` opcional, `titulo`, `sala` opcional, `ciudad`; textos que
+  cambian por idioma como `{ en: '…', es: '…' }`). `pintarAgenda()` los reparte solo: lo que no ha
+  pasado va arriba en pads (**Próximos**), lo pasado a la cinta (**Pasados**), agrupado por años.
+  Se repinta al cambiar de idioma. El HTML de `#ag-past` es solo respaldo si el JS falla.
+- Solo fecha, título, sala y ciudad. Sin línea de rol, sin recuentos, sin enlaces. Lomo liso.
+- Letras: VT323 en toda la agenda; los números de los pads en **Jersey 10** (más legible).
+- Algunas fechas pasadas son aproximadas (solo se sabía el mes); decisión de Álvaro, 8 dic 2026.
+
+## Work (dic 2026, diseño O9)
+- Cada obra = una casilla `.mz-tile` + una ficha `.mz-pan`, emparejadas por `data-obra`. El
+  script del mosaico en `main.js` coloca la ficha tras la última casilla de la fila (4 columnas,
+  2 por debajo de 760px) y para el vídeo al cerrarla. Sin JS, las fichas se ven todas abiertas.
+- Fotogramas: miniatura `maxresdefault` de YouTube en gris; sin año en la casilla.
+- Early Experiments: casilla partida en dos (Carter | Bach, `object-position` para centrar a
+  Álvaro) y dos vídeos lado a lado; el de Bach empieza en 1:46 (`data-start="106"`).
+- Ficha técnica: «Instrumentation / Instrumentación» (no «Formación») y año solo si se sabe.
+
+## Menú en móvil (dic 2026)
+Por debajo de 600px los enlaces se pliegan tras un botón de tres rayas (`#nav-toggle`) junto al
+nombre; EN/ES se queda arriba a la derecha. En ordenador no cambia nada.
+
 ## Tareas pendientes (roadmap)
-- [ ] **SaintLeo**: no se publica hasta que haya vídeo. Entonces entra en *Compositions*.
+- [x] ~~**SaintLeo**: vídeo~~ — incrustado el 8 dic 2026 (YouTube NcjBR7J_BP0).
 - [ ] Encargos (fuera de la web por ahora): recuperar material de la electrónica de *Echoes of
       the Past* de Altin Volaj y el enlace del podcast *Invertebrados* cuando se publique. Solo
       entonces vuelven a entrar, y con año.
 - [ ] Incrustar los vídeos de YouTube reales (Álvaro dará las URLs) sustituyendo los enlaces "Watch on YouTube". Vídeos conocidos: Manta, Tom Cage, ELEVATOR IMPRO (Marianito), Bulería de cactus (Páramo), SoL Trailer (Tibor), improvisación del set híbrido, directo de gin Joan (Joan Guinjoan).
-- [ ] Sección **Agenda**: lista de conciertos desde un JSON editable a mano (fecha, lugar, ciudad, enlace). Aún no añadida.
+- [ ] **Descuadres que deja la bio nueva** (8 dic 2026, pendientes de decidir con Álvaro):
+      la línea del hero dice «Percussion · Live Electronics · Sound Art» y la meta description
+      «percusionista y artista sonoro», sin **compositor**; la Agenda sigue anunciando
+      *El silencio de Valvanera* el 20 nov 2026 como si no hubiera pasado (hay que decidir qué se
+      hace con los conciertos pasados); y **¿Coincidencia?** no tiene ficha propia en la web.
+- [x] ~~Sección **Agenda** editable a mano~~ — hecho el 8 dic 2026 (lista `CONCIERTOS` en `main.js`).
 - [x] ~~Separar CSS y JS de `index.html` a `styles.css` y `main.js`~~ — hecho el 27 ago 2026.
 - [ ] Auto-alojar Hanken Grotesk (`.woff2` + `@font-face`) en vez de depender de Google Fonts.
 - [ ] Extraer **color de acento** de un fotograma del vídeo de San Leonardo.
 - [ ] Decidir idioma definitivo (solo ES vs bilingüe ES/EN).
 - [x] ~~Corregir "Tibor Novak" → "Tibor Kovács"~~ — hecho el 12 ago 2026 en `index.html` y aquí. Apellido correcto confirmado por Álvaro: **Kovács**.
-- [ ] Confirmar el programa real del recital "Piñas, platos y patches" (el texto está redactado a partir de notas; revisar nombres y obras).
+- [ ] Dividir **Proyectos** en «Álvaro Ayuso solo» / «with friends» (ES: «En solitario» / «En
+      compañía»). Ya se puede: la ficha de *Piñas, platos y patches* está publicada (8 dic 2026).
+- [x] ~~Confirmar el programa real del recital "Piñas, platos y patches"~~ — texto definitivo
+      dado por Álvaro el 8 dic 2026; el de la web es ese, no las notas antiguas.
 - [ ] (Opcional) Wordmark SVG del nombre.
 - [ ] Comprobar SIEMPRE el sitio en móvil tras cada cambio (responsive, peso del vídeo).
-- [ ] **Cuando caduque el token de GitHub** (el push pedirá usuario/contraseña): NO generar otro token. Decisión de Álvaro (ago 2026): migrar a **claves SSH** y cambiar el remoto de HTTPS a SSH, para no volver a renovar nada nunca. Remoto actual: `https://github.com/alvaroayuso/mi-web.git`.
+- [x] ~~Migrar de token de GitHub a **claves SSH** y cambiar el remoto de HTTPS a SSH~~ — hecho
+      el 4 sep 2026. Remoto nuevo: `git@github.com:alvaroayuso/mi-web.git` (ya no hay ninguna URL
+      `https://` en el remoto, y el push no vuelve a pedir token). Clave `ed25519` en
+      `~/.ssh/id_ed25519`, con contraseña guardada en el Llavero de macOS, y su pública dada de
+      alta en GitHub como "MacBook Alvaro". **La clave privada vive solo en este Mac y no se copia
+      a ningún sitio**: en otro ordenador (o si se formatea este) hay que **generar una clave
+      nueva** y **añadirla también en GitHub** → Settings → SSH and GPG keys. Para volver atrás:
+      `git remote set-url origin https://github.com/alvaroayuso/mi-web.git`.
 - [x] ~~Dominio en Porkbun: verificar auto-renew~~ — comprobado el 18 ago 2026. Dominio:
       **alvaro-ayuso.com** (https://alvaro-ayuso.com, ya conectado a Netlify), caduca el 2029-07-01
       y el icono de RENEW sale en verde, o sea **auto-renew activado** (en blanco significaría

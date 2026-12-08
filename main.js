@@ -1,3 +1,103 @@
+    // ── AGENDA: la lista de conciertos ──
+    // Para añadir un concierto, copia una línea y cambia los datos:
+    //   inicio: la fecha, como 'AAAA-MM-DD' (por ejemplo '2027-01-16').
+    //   fin:    solo si dura varios días; si es un solo día, no lo pongas.
+    //   titulo, sala, ciudad: tal como quieres que salgan. Si cambian según el
+    //     idioma, escríbelo así: { en: 'premiere', es: 'estreno' }.
+    //   sala se puede dejar fuera: entonces sale solo la ciudad.
+    // El orden da igual. Mientras no haya pasado (la fecha de fin, si la tiene),
+    // sale arriba en Próximos; al día siguiente pasa solo a Pasados, en su año.
+    const CONCIERTOS = [
+      // 2027
+      { inicio: '2027-05-02', titulo: 'El silencio de Valvanera', sala: 'Festival Escenario Vivo', ciudad: 'La Rioja' },
+      { inicio: '2027-09-25', titulo: { en: 'Solo · percussion and live electronics', es: 'Solo · percusión y electrónica en vivo' }, sala: 'Transplanted Roots Festival', ciudad: 'Basel' },
+      // 2026
+      { inicio: '2026-11-20', titulo: { en: 'El silencio de Valvanera · premiere', es: 'El silencio de Valvanera · estreno' }, sala: 'La Gota de Leche', ciudad: 'Logroño' },
+      { inicio: '2026-10-30', titulo: { en: 'Desmayus · a:primo 50th anniversary gala', es: 'Desmayus · gala del 50 aniversario de a:primo' }, sala: 'PROGR, Aula', ciudad: 'Bern' },
+      { inicio: '2026-10-16', titulo: 'Tibor Kovács & Álvaro Ayuso', sala: { en: 'HKB Fine Arts', es: 'HKB Bellas Artes' }, ciudad: 'Bern' },
+      { inicio: '2026-08-15', titulo: 'John Cage · Four⁴', sala: 'Les Jardins Musicaux, Antenne de Chasseral', ciudad: 'Chasseral' },
+      { inicio: '2026-07-04', fin: '2026-07-05', titulo: 'Madame Bovary', sala: 'Teatre Nacional de Catalunya', ciudad: 'Barcelona' },
+      { inicio: '2026-06-25', titulo: 'Piñas, platos y patches', sala: 'Auditorium HKB', ciudad: 'Bern' },
+      { inicio: '2026-05-30', titulo: { en: 'Landwehr Fribourg · 35th Federal Music Festival', es: 'Landwehr Fribourg · 35.º Festival Federal de Música' }, sala: 'Eidgenössisches Musikfest', ciudad: 'Biel' },
+      { inicio: '2026-05-21', titulo: { en: 'Altin Volaj · Echoes of the Past · premiere', es: 'Altin Volaj · Echoes of the Past · estreno' }, sala: 'Grosser Konzertsaal HKB', ciudad: 'Bern' },
+      { inicio: '2026-03-03', titulo: 'Marianito Rojo', sala: 'The Troubadour', ciudad: 'London' },
+      { inicio: '2026-02-15', titulo: 'Marianito Rojo', sala: 'La Guarida', ciudad: 'Bern' },
+      { inicio: '2026-01-24', titulo: { en: 'Yido Chae · Possessed · premiere', es: 'Yido Chae · Possessed · estreno' }, sala: 'À suivre', ciudad: 'Bern' },
+      { inicio: '2026-01-04', titulo: 'Vivace', sala: 'Festival Actual', ciudad: 'Logroño' },
+      // 2025
+      { inicio: '2025-12-26', titulo: { en: 'PercuRioja · benefit concert for the Spanish Cancer Association', es: 'PercuRioja · concierto benéfico para la Asociación Española Contra el Cáncer' }, sala: 'Centro Ibercaja', ciudad: 'Logroño' },
+      { inicio: '2025-11-15', titulo: 'Orchester Solothurn', sala: 'Konzertsaal Solothurn', ciudad: 'Solothurn' },
+      { inicio: '2025-09-04', titulo: { en: 'Desmayus · Berner Beratungstagung', es: 'Desmayus · Berner Beratungstagung' }, sala: 'BFH', ciudad: 'Bern' },
+      { inicio: '2025-08-01', titulo: 'Vivace', sala: 'Noches del Mirador', ciudad: 'Albelda' },
+      { inicio: '2025-07-25', titulo: 'Vivace', ciudad: 'Camprovín' },
+      { inicio: '2025-07-20', titulo: 'Vivace', sala: { en: 'Navarrete Pottery Fair', es: 'Feria de la Alfarería' }, ciudad: 'Navarrete' },
+      { inicio: '2025-06-28', titulo: { en: 'PercuRioja · street percussion', es: 'PercuRioja · percusión en la calle' }, sala: 'Ágora Festival Internacional', ciudad: 'Xàbia' },
+      { inicio: '2025-06-14', titulo: { en: 'Páramo 26005 · live electronics', es: 'Páramo 26005 · electrónica en vivo' }, sala: 'Barullo Festival, La Gota de Leche', ciudad: 'Logroño' },
+      { inicio: '2025-05-18', titulo: 'Berner Kammerorchester · Peer Gynt', ciudad: 'Bern' },
+      { inicio: '2025-04-20', titulo: 'Vivace', sala: 'Sala Fundición', ciudad: 'Logroño' },
+      { inicio: '2025-03-21', titulo: 'Desmayus', sala: 'Stereo Club', ciudad: 'Bern' },
+      { inicio: '2025-01-10', titulo: { en: 'Entre pulsos y paisajes · solo', es: 'Entre pulsos y paisajes · solo' }, sala: 'Galería La Lonja, Festival Actual', ciudad: 'Logroño' },
+      // 2024
+      { inicio: '2024-10-26', titulo: 'Stadtorchester Thun', ciudad: 'Thun' },
+      { inicio: '2024-05-17', titulo: { en: 'Naturstudium · residency with Luis Tabuenca', es: 'Naturstudium · residencia con Luis Tabuenca' }, sala: 'Fabra i Coats', ciudad: 'Barcelona' },
+      { inicio: '2024-03-09', titulo: 'Duo Hyxos · Scelsi, Hyxos', sala: 'Fundació Antoni Tàpies', ciudad: 'Barcelona' },
+    ];
+
+    // Reparte CONCIERTOS entre Próximos (pads) y Pasados (cinta por años).
+    // Va dentro de try: si algo falla aquí, el resto de la web sigue funcionando
+    // y en la agenda se queda la lista de respaldo que hay en el HTML.
+    // pintarAgenda() se vuelve a llamar al cambiar de idioma (ver setLang).
+    function pintarAgenda() {
+      try {
+        const up = document.getElementById('ag-up');
+        const past = document.getElementById('ag-past');
+        if (!up || !past) return;
+        const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+        const tx = v => (v && typeof v === 'object') ? (v[lang] || v.en) : (v || '');
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const d = new Date();
+        const hoy = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        // '2026-07-04' (+ '2026-07-05') -> '04.07.26' o '04–05.07.26'
+        function fecha(c) {
+          const [y, m, dd] = c.inicio.split('-');
+          if (!c.fin || c.fin === c.inicio) return dd + '.' + m + '.' + y.slice(2);
+          const [y2, m2, d2] = c.fin.split('-');
+          const desde = (m2 === m && y2 === y) ? dd : dd + '.' + m;
+          return desde + '–' + d2 + '.' + m2 + '.' + y2.slice(2);
+        }
+        const proximos = CONCIERTOS.filter(c => (c.fin || c.inicio) >= hoy).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+        const pasados = CONCIERTOS.filter(c => (c.fin || c.inicio) < hoy).sort((a, b) => a.inicio < b.inicio ? 1 : -1);
+
+        const hdUp = document.getElementById('ag-up-hd');
+        if (proximos.length) {
+          up.innerHTML = proximos.map(c => {
+            const f = fecha(c);
+            return '<div class="ag-pad"><div class="ag-big' + (f.length > 8 ? ' ag-big--long' : '') + '">' + f + '</div>' +
+              '<div>' + esc(tx(c.titulo)) + '<br><span class="ag-x">' + esc([tx(c.sala), tx(c.ciudad)].filter(Boolean).join(' · ')) + '</span></div></div>';
+          }).join('');
+          up.hidden = false; if (hdUp) hdUp.hidden = false;
+        } else {
+          up.hidden = true; if (hdUp) hdUp.hidden = true;
+        }
+
+        const tape = past.closest('.ag-tape');
+        const hdPast = document.getElementById('ag-past-hd');
+        if (pasados.length) {
+          let html = '', anio = '';
+          pasados.forEach(c => {
+            const y = c.inicio.slice(0, 4);
+            if (y !== anio) { html += '<span class="ag-yr">' + y + '</span>'; anio = y; }
+            html += '<div class="ag-ln"><span class="ag-d">' + fecha(c) + '</span><span class="ag-tx">' +
+              esc(tx(c.titulo)) + ' @ ' + esc([tx(c.sala), tx(c.ciudad)].filter(Boolean).join(', ')) + '</span></div>';
+          });
+          past.innerHTML = html;
+        } else {
+          if (tape) tape.hidden = true; if (hdPast) hdPast.hidden = true;
+        }
+      } catch (err) { console.error('Agenda:', err); }
+    }
+    pintarAgenda();
+
     // ── Page navigation ──
     const pages = document.querySelectorAll('.page');
     const navLinks = document.querySelectorAll('[data-page]');
@@ -40,6 +140,20 @@
         showPage(link.dataset.page);
       });
     });
+
+    // ── Menú de tres rayas (solo en móvil; en ordenador el botón no se ve) ──
+    const navEl = document.querySelector('nav');
+    const navToggle = document.getElementById('nav-toggle');
+    if (navEl && navToggle) {
+      const abrirMenu = abrir => {
+        navEl.classList.toggle('menu-open', abrir);
+        navToggle.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      };
+      navToggle.addEventListener('click', () => abrirMenu(!navEl.classList.contains('menu-open')));
+      // Al elegir una sección, el menú se cierra solo.
+      navLinks.forEach(a => a.addEventListener('click', () => abrirMenu(false)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') abrirMenu(false); });
+    }
 
     // Set initial nav state
     document.querySelector('[data-page="home"]').classList.add('current');
@@ -172,8 +286,198 @@
       });
     });
 
+    // ── WORK: mosaico de obras ──
+    // Al pulsar una casilla se abre su ficha justo debajo de su fila (después de
+    // la última casilla de esa fila). Volver a pulsarla la cierra. Al cerrar una
+    // ficha se quita el vídeo de YouTube que estuviera sonando.
+    try {
+      (function () {
+        const g = document.getElementById('mz');
+        if (!g) return;
+        const tiles = [...g.querySelectorAll('.mz-tile')];
+        const fichas = {};
+        g.querySelectorAll('.mz-pan').forEach(p => { fichas[p.dataset.obra] = p; });
+        g.classList.add('js'); // a partir de aquí las fichas cerradas se ocultan
+        let abierta = null;
+
+        function pararVideos(p) {
+          p.querySelectorAll('.lite[data-loaded]').forEach(el => {
+            el.querySelector('iframe')?.remove();
+            delete el.dataset.loaded;
+            if (!el.querySelector('.play')) {
+              const s = document.createElement('span'); s.className = 'play'; el.appendChild(s);
+            }
+          });
+        }
+        function cerrar() {
+          if (!abierta) return;
+          const p = fichas[abierta.dataset.obra];
+          p.classList.remove('open');
+          pararVideos(p);
+          abierta.setAttribute('aria-pressed', 'false');
+          abierta = null;
+        }
+        function colocar() {
+          const p = fichas[abierta.dataset.obra];
+          const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
+          const i = tiles.indexOf(abierta);
+          const ultima = tiles[Math.min(tiles.length - 1, Math.floor(i / cols) * cols + cols - 1)];
+          if (ultima.nextElementSibling !== p) ultima.after(p);
+        }
+        tiles.forEach(t => t.addEventListener('click', () => {
+          const era = abierta === t;
+          cerrar();
+          if (era) return;
+          if (!fichas[t.dataset.obra]) return;
+          abierta = t;
+          t.setAttribute('aria-pressed', 'true');
+          colocar();
+          fichas[t.dataset.obra].classList.add('open');
+        }));
+        // Si cambia el ancho (4 ↔ 2 columnas), la ficha abierta se recoloca.
+        window.addEventListener('resize', () => { if (abierta) colocar(); });
+      })();
+    } catch (err) { console.error('Work:', err); }
+
+    // ── PROJECTS: rack de módulos ──
+    // RK_CABLES dice qué cables se dibujan:
+    //   hybrid: los proyectos a los que llega el set híbrido (cable continuo).
+    //   link:   dos proyectos unidos con cable de puntos.
+    // Al pulsar un módulo se abre su ficha debajo y se escriben, letra a letra,
+    // el título y los datos (lo que lleva data-tw). Volver a pulsarlo la cierra
+    // y para el vídeo que estuviera sonando.
+    const RK_CABLES = {
+      hybrid: ['pinas', 'marianito', 'tibor', 'paramo'],
+      link: ['pinas', 'valvanera'],
+    };
+    try {
+      (function () {
+        const rk = document.getElementById('rk');
+        if (!rk) return;
+        const inner = rk.querySelector('.rk-inner');
+        const rail = rk.querySelector('.rk-rail');
+        const cab = rk.querySelector('.rk-cab');
+        const mods = [...rk.querySelectorAll('.rk-mo')];
+        const fichas = {};
+        rk.querySelectorAll('.rk-pan').forEach(p => { fichas[p.dataset.pr] = p; });
+        rk.classList.add('js'); // a partir de aquí las fichas cerradas se ocultan
+        let abierto = null, timer = null, escribiendo = null;
+
+        function punto(sel) {
+          const e = rail.querySelector(sel);
+          if (!e) return null;
+          const R = inner.getBoundingClientRect(), r = e.getBoundingClientRect();
+          if (!r.width) return null;
+          return [r.left + r.width / 2 - R.left, r.top + r.height / 2 - R.top];
+        }
+        function cable(a, b, cls) {
+          const sag = Math.min(92, 36 + Math.abs(b[0] - a[0]) * 0.11);
+          const d = 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + (a[1] + sag) + ' ' + b[0] + ' ' + (b[1] + sag) + ' ' + b[0] + ' ' + b[1];
+          return '<path class="sh" d="' + d + '"/><path class="c ' + cls + '" d="' + d + '"/>';
+        }
+        function dibujar() {
+          const cur = abierto ? abierto.dataset.pr : null;
+          const n = RK_CABLES.hybrid.length;
+          let h = '';
+          // El proyecto más cercano sale del jack de la derecha: así no se cruzan.
+          RK_CABLES.hybrid.forEach((id, i) => {
+            const a = punto('[data-pr="hybrid"] [data-j="o' + (n - 1 - i) + '"]');
+            const b = punto('[data-pr="' + id + '"] [data-j="in"]');
+            if (a && b) h += cable(a, b, cur ? (cur === id || cur === 'hybrid' ? 'on' : 'off') : '');
+          });
+          const [l1, l2] = RK_CABLES.link;
+          const a = punto('[data-pr="' + l1 + '"] [data-j="lk"]'), b = punto('[data-pr="' + l2 + '"] [data-j="in"]');
+          if (a && b) h += cable(a, b, 'lk ' + (cur ? (cur === l1 || cur === l2 ? 'on' : 'off') : ''));
+          cab.innerHTML = h;
+        }
+        // Se redibuja al cambiar de tamaño, al mostrarse la página y tras el fundido de entrada.
+        const roRack = new ResizeObserver(dibujar);
+        roRack.observe(inner);
+        rk.addEventListener('transitionend', e => { if (e.target === rk) dibujar(); });
+
+        function pararVideos(p) {
+          p.querySelectorAll('.lite[data-loaded]').forEach(el => {
+            el.querySelector('iframe')?.remove();
+            delete el.dataset.loaded;
+            if (!el.querySelector('.play')) {
+              const s = document.createElement('span'); s.className = 'play'; el.appendChild(s);
+            }
+          });
+        }
+        // Termina la escritura en curso dejando cada texto entero.
+        function acabar() {
+          clearTimeout(timer);
+          if (!escribiendo) return;
+          const { p, els, html, lang } = escribiendo;
+          const mismoIdioma = document.documentElement.lang === lang;
+          els.forEach((e, i) => {
+            // si se cambió de idioma, los textos traducibles ya los puso setLang
+            if (mismoIdioma || !e.hasAttribute('data-i18n')) e.innerHTML = html[i];
+            e.classList.remove('rk-cur'); e.style.minHeight = '';
+          });
+          p.classList.remove('rk-typing');
+          p.querySelector('.rk-media').style.opacity = '';
+          escribiendo = null;
+        }
+        function escribir(p) {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const els = [...p.querySelectorAll('[data-tw]')];
+          const html = els.map(e => e.innerHTML), txt = els.map(e => e.textContent);
+          const lang = document.documentElement.lang;
+          escribiendo = { p, els, html, lang };
+          els.forEach(e => { e.textContent = ''; e.style.minHeight = '1.2em'; });
+          const media = p.querySelector('.rk-media');
+          media.style.opacity = '0';
+          setTimeout(() => { media.style.opacity = ''; }, 250);
+          p.classList.add('rk-typing');
+          let i = 0, c = 0;
+          (function paso() {
+            if (document.documentElement.lang !== lang) return acabar();
+            if (i >= els.length) return acabar();
+            const e = els[i];
+            e.classList.add('rk-cur');
+            e.textContent = txt[i].slice(0, ++c);
+            if (c >= txt[i].length) { e.innerHTML = html[i]; e.classList.remove('rk-cur'); e.style.minHeight = ''; i++; c = 0; }
+            timer = setTimeout(paso, 16);
+          })();
+        }
+        function cerrar() {
+          acabar();
+          if (!abierto) return;
+          const p = fichas[abierto.dataset.pr];
+          p.classList.remove('open');
+          pararVideos(p);
+          abierto.setAttribute('aria-pressed', 'false');
+          abierto = null;
+        }
+        mods.forEach(m => m.addEventListener('click', () => {
+          const era = abierto === m;
+          cerrar();
+          if (!era && fichas[m.dataset.pr]) {
+            abierto = m;
+            m.setAttribute('aria-pressed', 'true');
+            fichas[m.dataset.pr].classList.add('open');
+            escribir(fichas[m.dataset.pr]);
+          }
+          dibujar();
+        }));
+        dibujar();
+      })();
+    } catch (err) { console.error('Projects:', err); }
+
     // ── Idioma: inglés por defecto, español opcional ──
     const ES = {
+  "label.work": "Obra",
+  "ag.up": "Próximos",
+  "ag.past": "Pasados",
+  "wk.f": "Instrumentación",
+  "wk.y": "Año",
+  "sl.f": "percusión, electrónica en vivo y vídeo",
+  "w1.f": "tom, pedal y controlador MIDI",
+  "w2.f": "vibráfono y electrónica en vivo",
+  "w3.f": "percusión y cinta",
+  "w3.c2": "Bach · Sarabanda y Doble BWV 1002",
+  "i1.f": "percusión, controladores MIDI y Max for Live",
   "nav.work": "Obra",
   "nav.projects": "Proyectos",
   "nav.agenda": "Agenda",
@@ -188,6 +492,9 @@
   "label.contact": "Contacto",
   "label.comp": "Composiciones",
   "label.impro": "Improvisación",
+  "sl.h": "SaintLeo",
+  "sl.m": "Para percusión, electrónica en vivo y vídeo (2026)",
+  "sl.p": "<p>SaintLeo es San Leonardo, mi pueblo, y esta pieza es una carta de amor a él. No quería describirlo. Quería poner al público en el lugar desde el que yo lo pienso: los recuerdos de familia, los ratos de fiesta, la calma del monte. Y también lo que pesa: una nostalgia extraña por unos años que no viví, y la tristeza de ver pasar el tiempo desde lejos, de no estar allí mientras la gente se va y las cosas cambian.</p><p>En San Leonardo, en unos minutos andando, pasas del monte casi intacto a un taller o a los restos de una fábrica, y el móvil sigue en el bolsillo todo el rato. La pieza junta esos paisajes sonoros, de épocas distintas, en un mismo espacio.</p><p>Más que un collage, es un retrato subjetivo: el de un lugar donde tiempos distintos conviven sin anularse.</p>",
   "w1.h": "Tom Cage",
   "w1.p": "Pieza para tom, pedal y controlador MIDI, a partir de las ideas de Cage sobre la indeterminación y el margen de decisión del intérprete. El sistema electrónico introduce una imprevisibilidad controlada: quien toca puede alterar la estructura y el rumbo de la pieza sobre la marcha.",
   "w2.h": "Manta",
@@ -196,22 +503,34 @@
   "w3.p": "Vengo de la percusión clásica, así que mis primeras pruebas con la electrónica fueron de soporte fijo, sobre repertorio que ya tocaba: una pista para <em>Figment V</em> de Elliott Carter que subraya sus modulaciones métricas, y otra sobre la Sarabanda y su Doble de la Partita n.º 1 para violín solo de Bach, donde la danza y su doble suenan a la vez y se responden (a partir del 1:46).",
   "i1.h": "Set híbrido de percusión",
   "i1.p": "El instrumento que me he construido: percusión, controladores MIDI y dispositivos que programo yo en Max for Live, con todo el procesado en directo dentro de Ableton. Es la herramienta central de mi trabajo, la que uso para improvisar y la que entra también en otros proyectos, y la sigo ampliando a medida que aprendo herramientas nuevas.",
+  "pp.h": "Piñas, platos y patches",
+  "pp.m": "Recital de percusión, electrónica en vivo y vídeo",
+  "pp.p": "<p>Piñas, platos y patches es un recital de percusión, electrónica en vivo y vídeo sobre la relación entre el ser humano y la tecnología.</p><p>El punto de partida fue una pregunta. Leyendo sobre la historia del techno, me encontré con una de las ideas que lo sostenían: convertir en sonido las fábricas cerradas y las naves abandonadas del Detroit postindustrial. ¿Cómo sonaría el paisaje sonoro de la humanidad, escuchado a través de su relación con la tecnología?</p><p>El recital avanza por cuatro etapas. Empieza en la época nómada, cuando se vivía de lo que ofrecía el entorno y apenas se transformaba. Sigue con la artesanía, cuando el ser humano empieza a dar forma a la materia con sus manos. Después llega la primera industria, con máquinas que ya funcionan solas pero cuyo mecanismo todavía se ve. Por último, la era digital, donde un gesto mínimo genera casi cualquier sonido.</p><p>Las obras no se tocan por separado: cada una desemboca en la siguiente mediante transiciones, unas sonoras y otras en vídeo, y el recital se escucha como una sola pieza. Una quinta obra lo cierra, reuniendo el material de las cuatro anteriores con vídeos grabados en mi pueblo. No es una crítica a la tecnología ni una mirada nostálgica: esos paisajes no se sustituyen unos a otros. Siguen sonando a la vez.</p>",
   "p1.h": "Marianito Rojo",
   "p1.p": "Dúo con la trompetista Carmen Llena, a caballo entre la performance experimental y la improvisación. Trabajamos con material escrito y con formas abiertas, y dejamos que el sonido salga de la interacción y de la escucha. Venimos de la música contemporánea, la improvisación y el jazz, y usamos electrónica en vivo para extender los instrumentos acústicos y transformarlos mientras suenan.",
   "p2.h": "Páramo 26005",
   "p2.p": "Colectivo de creación sonora que fundé junto a Adrián Fuentes y Juls Ruiz. Toco, participo en la escritura de las piezas y me ocupo de cómo suenan y de cómo entra en ellas la electrónica en vivo.",
-  "p3.h": "Dúo con Tibor Kovács",
+  "p3.h": "Tibor Kovács y Álvaro Ayuso",
   "p3.p": "Dúo de improvisación libre: mi set híbrido de percusión y electrónica frente al sistema modular de Tibor. Solemos movernos hacia texturas lentas y atmosféricas, cerca del drone. De ahí salió también <em>SoL</em>, una performance de sonido, luz e imagen distorsionada.",
-  "ag1.h": "Madame Bovary",
-  "ag1.r": "Percusión",
-  "ag1.m": "jul 2026",
-  "ag2.h": "John Cage · <em>Four⁴</em>",
-  "ag2.r": "Cuarteto de percusión · coproducción HKB",
-  "ag2.m": "ago 2026",
-  "ag3.h": "El silencio de Valvanera",
-  "ag3.r": "Beca Inicia",
-  "ag3.m": "nov 2026",
+  "rk.solo": "Solo",
+  "rk.duo": "Dúo",
+  "rk.col": "Colectivo",
+  "rk.hy.m": "Improvisación en solitario · percusión y electrónica en vivo",
+  "rk.prem": "Estreno",
+  "rk.prog": "Programa",
+  "rk.with": "Con",
+  "rk.pp.prem": "HKB, Berna, junio de 2026",
+  "rk.va.m": "Concierto-performance · historia y oficios de La Rioja",
+  "rk.va.p": "<p>El silencio de Valvanera es un concierto de una hora en el que cuento la historia de La Rioja con percusión, electrónica en directo y vídeo. Empieza en la prehistoria y llega hasta hoy, pasando de una época a otra sin parar.</p><p>Además de la marimba, en el escenario hay muchas otras cosas que también suenan: piedras, sarmientos, botellas, copas, un tambor. Detrás se proyecta durante todo el concierto un vídeo hecho con imágenes de La Rioja.</p><p>Vengo de la música contemporánea, pero este concierto lo he pensado para cualquiera, sepa o no de música. Por eso no busco lo raro por lo raro: cada escena intenta sonar a su época, para que el público la reconozca sin que haga falta explicarla.</p>",
+  "rk.ma.m": "Dúo · trompeta y electrónica",
+  "rk.ma.w": "Carmen Llena, trompeta",
+  "rk.ti.m": "Dúo · percusión y síntesis modular",
+  "rk.ti.w": "Tibor Kovács, síntesis modular",
+  "rk.pa.m": "Colectivo · partituras abiertas",
+  "rk.bc": "&gt; ESCUCHAR EN BANDCAMP",
   "bio.more": "Leer la biografía completa",
+  "m0.t": "Gary Berger, 31 mal lösen",
+  "m0.m": "Para percusión y electrónica · Piñas, platos y patches, HKB, Berna, 2026",
   "m1.t": "Nicole Lizée, White Label Experiment",
   "m1.m": "HKB Percussion, Berna",
   "m2.t": "Yido Chae, Possessed (and they came all at once)",
@@ -244,8 +563,8 @@
   "cap.Feller-5": "Tom Cage"
 };
     const BIO_ES = {
-      "bio.short": "<p>Álvaro Ayuso (Logroño, 2000) es percusionista y artista sonoro afincado en Berna. Su trabajo parte de la percusión acústica y se extiende hacia la electrónica en vivo y la instalación, combinando herramientas digitales, circuitos y dispositivos que construye él mismo como si fueran un único instrumento. Le interesa el sonido casi a nivel físico: cómo se genera y qué puede modificarse desde dentro. Sus proyectos parten de la memoria y del paisaje de su pueblo, y los construye enteros: escribe la música y, a veces, fabrica los instrumentos. <em>Piñas, platos y patches</em> y <em>El silencio de Valvanera</em> son dos de ellos.</p><p>Ha colaborado con el grupo Frames Percussion y con compositores como Magnus Lindberg, Matthew Shlomowitz y Gary Berger; ha estrenado obras de Altin Volaj, María Amor, Tibor Kovács y Yido Chae, y ha participado como intérprete en dos ediciones del Premio Internacional de Composición Joan Guinjoan. Ha tocado en festivales como el Festival Actual (Logroño) o Les Jardins Musicaux (Cernier), y en espacios como el Teatre Nacional de Catalunya (Barcelona) o el Troubadour (Londres). Entre sus proyectos están Páramo 26005, colectivo que cofundó y que trabaja con partituras abiertas; el dúo Marianito Rojo con la trompetista Carmen Llena y un dúo de improvisación libre con el compositor Tibor Kovács. Se formó en la ESMUC de Barcelona con Miquel Bernat y cursó el Máster en Interpretación de Percusión en la Hochschule der Künste Bern, donde realiza ahora un segundo máster en Contemporary Arts Practice. Es beneficiario de la beca Albert Hänggi y de la Beca Inicia del Ayuntamiento de Logroño.</p>",
-      "bio.long": "<p>Álvaro Ayuso (Logroño, 2000) es percusionista y artista sonoro afincado en Berna. Su trabajo parte de la percusión acústica y se extiende hacia la electrónica en vivo y la instalación, combinando herramientas digitales, circuitos y dispositivos que construye él mismo como si fueran un único instrumento. Le interesa el sonido casi a nivel físico: cómo se genera, qué ocurre dentro de él y qué puede modificarse desde dentro. Pero la materia sola no le basta. Sus proyectos parten de la memoria y del paisaje de su pueblo, y se apoyan en objetos construidos y en vídeo para que la pieza, además de sonar, cuente algo.</p><p>De ahí salen programas que construye de principio a fin, para los que compone y a veces fabrica sus propios instrumentos. <em>Piñas, platos y patches</em> recorre distintas formas de relación entre el ser humano y la tecnología, de las piñas y las cáscaras de bellota a la síntesis digital, con obras comisionadas para el proyecto y una suya, <em>SaintLeo</em>, para percusión, electrónica en vivo y vídeo. En esa misma línea estrena en noviembre <em>El silencio de Valvanera</em>, un concierto-performance sobre la historia y los oficios de La Rioja, para el que recibió la Beca Inicia del Ayuntamiento de Logroño.</p><p>Ha colaborado con el grupo Frames Percussion (Barcelona) y con compositores como Magnus Lindberg, Matthew Shlomowitz, Gary Berger y Luis Tabuenca. Ha estrenado obras de Altin Volaj, María Amor, Tibor Kovács, Lluís Pérez Villegas y Yido Chae, y ha participado como intérprete del ensemble en dos ediciones del Premio Internacional de Composición Joan Guinjoan. Escribe también la electrónica de piezas de otros compositores, como <em>Echoes of the Past</em> de Altin Volaj, y la música de cabecera del podcast <em>Invertebrados</em>.</p><p>La improvisación libre ocupa buena parte de su trabajo: con la trompetista Carmen Llena forma el dúo Marianito Rojo, y con el compositor Tibor Kovács un dúo de percusión híbrida y síntesis modular que se mueve hacia texturas lentas, cercanas al drone. Es cofundador de Páramo 26005, colectivo que trabaja con partituras abiertas, y forma parte del colectivo de percusión Percu-Rioja. Desarrolla además Desmayus, un proyecto personal de live looping en el que se cruzan el techno, el hip-hop y el flamenco, y es percusionista de Vivace, grupo de música tradicional riojana.</p><p>Ha tocado en festivales y eventos como el Festival Actual, el Festival Barullo y Nos Vamos de Pira (Logroño), el Festival Ágora Internacional de Percusión (Jávea), la Kolumbianische Nacht de Forum3 y la 4ª Berner Beratungstagung de la BFH (Berna), À la pièce Dance Festival (Biel) o Les Jardins Musicaux (Cernier); y en espacios como el Palau de la Música Catalana, el Teatre Nacional de Catalunya y la Fundació Antoni Tàpies (Barcelona), la Galería de Arte La Lonja (Logroño), La Guarida (Berna) o el Troubadour (Londres).</p><p>Se formó en la Escola Superior de Música de Catalunya (ESMUC) con Miquel Bernat y cursó el Máster en Interpretación de Percusión en la Hochschule der Künste Bern (HKB) con Brian Archinal; actualmente realiza un segundo máster en Contemporary Arts Practice en la misma institución, especializándose en artes sonoras. Es miembro de PAKT Bern, la red de nueva música de la ciudad, y beneficiario de la beca de la Fundación Albert Hänggi.</p>"
+      "bio.short": "<p>Álvaro Ayuso (Logroño, 2000) es percusionista, compositor y artista sonoro afincado en Berna. Su trabajo parte de la percusión acústica y se extiende hacia la electrónica en vivo y la instalación, combinando herramientas digitales, circuitos y dispositivos que construye él mismo. Le interesa el sonido casi a nivel físico: cómo se genera, qué puede modificarse desde dentro y cómo su software puede leer la propia forma de tocar para transformarlo en directo. Además, crea proyectos que construye como un todo: escribe la música, encarga obras que encajen en el concepto y, a veces, fabrica los instrumentos, como <em>Piñas, platos y patches</em> o <em>El silencio de Valvanera</em>.</p><p>Ha colaborado con el grupo Frames Percussion y con compositores como Magnus Lindberg, Matthew Shlomowitz y Gary Berger; ha estrenado obras de Altin Volaj, María Amor, Tibor Kovács y Yido Chae, y ha participado como intérprete en dos ediciones del Premio Internacional de Composición Joan Guinjoan. Ha tocado en festivales como el Festival Actual (Logroño) o Les Jardins Musicaux (Cernier), y en espacios como el Teatre Nacional de Catalunya (Barcelona) o el Troubadour (Londres). Entre sus proyectos están Páramo 26005, colectivo que cofundó y que trabaja con partituras abiertas; el dúo Marianito Rojo con la trompetista Carmen Llena y un dúo de improvisación libre con el compositor Tibor Kovács. Se formó en la ESMUC de Barcelona con Miquel Bernat y cursó el Máster en Interpretación de Percusión en la Hochschule der Künste Bern, donde realiza ahora un segundo máster en Contemporary Arts Practice. Es beneficiario de la beca Albert Hänggi, de la beca de la Fundación Coralma, de la Beca Inicia del Ayuntamiento de Logroño y de una beca de la XLII Muestra de Arte Joven en La Rioja.</p>",
+      "bio.long": "<p>Álvaro Ayuso (Logroño, 2000) es percusionista, compositor y artista sonoro afincado en Berna. Su trabajo parte de la percusión acústica y se extiende hacia la electrónica en vivo y la instalación, combinando herramientas digitales, circuitos y dispositivos que construye él mismo como si fueran un único instrumento. Le interesa el sonido casi a nivel físico: cómo se genera, qué ocurre dentro de él, qué puede modificarse desde dentro y cómo su software puede leer la propia forma de tocar para transformarlo en directo, por ejemplo clasificando cada golpe para que cada sonido provoque una respuesta distinta. Pero la materia sola no le basta, y crea además proyectos que construye como un todo, apoyados en objetos construidos y en vídeo para que la pieza, además de sonar, cuente algo.</p><p>Para ellos escribe la música, encarga obras a otros compositores que encajen en el concepto y a veces fabrica sus propios instrumentos. <em>Piñas, platos y patches</em> recorre distintas formas de relación entre el ser humano y la tecnología, de las piñas y las cáscaras de bellota a la síntesis digital, con obras comisionadas para el proyecto y una suya, <em>SaintLeo</em>, para percusión, electrónica en vivo y vídeo. En esa misma línea estrenó en noviembre de 2026 <em>El silencio de Valvanera</em>, un concierto-performance sobre la historia y los oficios de La Rioja, para el que recibió la Beca Inicia del Ayuntamiento de Logroño. Ahora desarrolla <em>¿Coincidencia?</em>, una instalación sonora de máquinas independientes, cada una movida por una forma distinta de azar, con una beca de la XLII Muestra de Arte Joven en La Rioja.</p><p>Ha colaborado con el grupo Frames Percussion (Barcelona) y con compositores como Magnus Lindberg, Matthew Shlomowitz, Gary Berger y Luis Tabuenca. Ha estrenado obras de Altin Volaj, María Amor, Tibor Kovács, Lluís Pérez Villegas y Yido Chae, y ha participado como intérprete del ensemble en dos ediciones del Premio Internacional de Composición Joan Guinjoan. Escribe también la electrónica de piezas de otros compositores, como <em>Echoes of the Past</em> de Altin Volaj, y la música de cabecera del podcast <em>Invertebrados</em>.</p><p>La improvisación libre ocupa buena parte de su trabajo: con la trompetista Carmen Llena forma el dúo Marianito Rojo, y con el compositor Tibor Kovács un dúo de percusión híbrida y síntesis modular que se mueve hacia texturas lentas, cercanas al drone. Es cofundador de Páramo 26005, colectivo que trabaja con partituras abiertas, y forma parte del colectivo de percusión Percu-Rioja. Desarrolla además Desmayus, un proyecto personal de live looping en el que se cruzan el techno, el hip-hop y el flamenco, y es percusionista de Vivace, grupo de música tradicional riojana.</p><p>Ha tocado en festivales y eventos como el Festival Actual, el Festival Barullo y Nos Vamos de Pira (Logroño), el Festival Ágora Internacional de Percusión (Jávea), la Kolumbianische Nacht de Forum3 y la 4ª Berner Beratungstagung de la BFH (Berna) o Les Jardins Musicaux (Cernier); y en espacios como el Palau de la Música Catalana, el Teatre Nacional de Catalunya y la Fundació Antoni Tàpies (Barcelona), la Galería de Arte La Lonja (Logroño), La Guarida (Berna) o el Troubadour (Londres).</p><p>Se formó en la Escola Superior de Música de Catalunya (ESMUC) con Miquel Bernat y cursó el Máster en Interpretación de Percusión en la Hochschule der Künste Bern (HKB) con Brian Archinal; actualmente realiza un segundo máster en Contemporary Arts Practice en la misma institución, especializándose en artes sonoras. Es miembro de PAKT Bern, la red de nueva música de la ciudad, y beneficiario de las becas de la Fundación Albert Hänggi y de la Fundación Coralma.</p>"
     };
     const EN = {}, BIO_EN = {};
     document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
@@ -279,6 +598,7 @@
       if (meta) meta.setAttribute('content', l === 'es'
         ? 'Percusionista y artista sonoro afincado en Berna. Percusión acústica, electrónica en vivo e instrumentos de creación propia, en escena y en instalación.'
         : 'Percussionist and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.');
+      pintarAgenda();
       document.querySelectorAll('[data-lang-opt]').forEach(sp =>
         sp.classList.toggle('on', sp.dataset.langOpt === l));
       try { localStorage.setItem('lang', l); } catch (e) {}
