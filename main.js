@@ -465,9 +465,125 @@
       })();
     } catch (err) { console.error('Projects:', err); }
 
+
+    // ── Software (diseño S1, dic 2026) ──
+    // Cada módulo es un pad del banco A. Su sitio en la lista es su pad: el
+    // primero es A01, el segundo A02... Un hueco (null) deja el pad apagado.
+    // A01 queda reservado para Classificator, que aún no está terminado.
+    // Para añadir un módulo: rellenar su hueco con el mismo formato que
+    // Transient Detector. Textos que cambian por idioma: { en: '…', es: '…' }.
+    const SOFTWARE = [
+      null, // A01: Classificator (pendiente)
+      {
+        nombre: 'Transient Detector',
+        linea: { en: 'Two small devices. One hears a hit on a microphone, the other plays one MIDI note.',
+                 es: 'Dos devices pequeños: uno oye un golpe en el micro y el otro toca una nota MIDI.' },
+        // El zip se sirve desde la propia web. Si algún día se mueve a GitHub
+        // Releases, basta con cambiar esta dirección.
+        zip: { url: 'software/transient-detector/Transient-Detector-v1.0.zip', nombre: 'Transient Detector v1.0', peso: '1.4 MB' },
+        devices: [
+          { nombre: 'Transient Listen', tipo: { en: 'Audio effect', es: 'Efecto de audio' }, img: 'images/software/transient-listen.webp' },
+          { nombre: 'Transient Note', tipo: { en: 'MIDI effect', es: 'Efecto MIDI' }, img: 'images/software/transient-note.webp' }
+        ],
+        guias: [
+          { titulo: { en: 'How to play', es: 'Cómo tocar' }, url: 'software/transient-detector/how-to-play.html' },
+          { titulo: { en: 'Inside', es: 'Por dentro' }, url: 'software/transient-detector/inside.html' }
+        ],
+        req: {
+          en: ['Ableton Live 12 with Max for Live', 'Nothing else to install: frozen, for Mac and Windows', 'Free · CC BY-NC-SA 4.0', 'Includes code from Data Knot and FluCoMa (BSD 3-Clause)'],
+          es: ['Ableton Live 12 con Max for Live', 'No hay que instalar nada más: van congelados, para Mac y Windows', 'Gratis · CC BY-NC-SA 4.0', 'Incluye código de Data Knot y FluCoMa (BSD de 3 cláusulas)']
+        }
+      }
+    ];
+    const SW_PADS = 8;
+    let swSel = null, swView = 0, swTw = null;
+    function swLang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
+    function swEsc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+    function swEscribir(lineas) {
+      const el = document.getElementById('sw-scr'); if (!el) return;
+      clearInterval(swTw);
+      const out = lineas.map(() => '');
+      let li = 0, ci = 0;
+      const pinta = () => { el.innerHTML = out.map((l, i) => `<div class="${lineas[i].d ? 'dim' : ''}">${swEsc(l)}${i === li && li < lineas.length ? '<span class="sw-cur"></span>' : ''}</div>`).join(''); };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { lineas.forEach((l, i) => out[i] = l.t); li = lineas.length; pinta(); return; }
+      swTw = setInterval(() => {
+        if (li >= lineas.length) { clearInterval(swTw); pinta(); return; }
+        const t = lineas[li].t; out[li] = t.slice(0, ++ci);
+        if (ci >= t.length) { li++; ci = 0; }
+        pinta();
+      }, 16);
+    }
+    function swPantalla(animar) {
+      const lang = swLang(), m = swSel !== null ? SOFTWARE[swSel] : null;
+      const n = SOFTWARE.filter(Boolean).length;
+      const lineas = m
+        ? [{ t: m.nombre.toUpperCase() },
+           { t: (lang === 'es' ? `${m.devices.length} DEVICES · ${m.guias.length} GUÍAS` : `${m.devices.length} DEVICES · ${m.guias.length} GUIDES`), d: 1 },
+           { t: '' },
+           ...m.linea[lang].toUpperCase().match(/.{1,30}(\s|$)/g).map(t => ({ t: t.trim() }))]
+        : [{ t: 'SOFTWARE  A' }, { t: lang === 'es' ? `${n} ${n === 1 ? 'MÓDULO' : 'MÓDULOS'} · GRATIS` : `${n} ${n === 1 ? 'MODULE' : 'MODULES'} · FREE`, d: 1 }, { t: '' }, { t: lang === 'es' ? '> PULSA UN PAD' : '> PRESS A PAD' }];
+      if (animar) swEscribir(lineas);
+      else { clearInterval(swTw); const el = document.getElementById('sw-scr'); if (el) el.innerHTML = lineas.map(l => `<div class="${l.d ? 'dim' : ''}">${swEsc(l.t)}</div>`).join(''); }
+    }
+    function swVer(i) {
+      const m = SOFTWARE[swSel]; if (!m) return;
+      swView = i; const d = m.devices[i], lang = swLang();
+      const img = document.getElementById('sw-img'); if (!img) return;
+      img.src = d.img; img.alt = d.nombre;
+      document.getElementById('sw-c1').textContent = d.nombre;
+      document.getElementById('sw-c2').textContent = d.tipo[lang];
+      document.querySelectorAll('#sw-in [data-dev]').forEach(b => b.classList.toggle('on', +b.dataset.dev === i));
+    }
+    function pintarSoftware() {
+      try {
+        const pads = document.getElementById('sw-pads'), dentro = document.getElementById('sw-in');
+        if (!pads || !dentro) return;
+        const lang = swLang();
+        let html = '';
+        for (let i = 0; i < SW_PADS; i++) {
+          const m = SOFTWARE[i], num = 'A0' + (i + 1);
+          html += m
+            ? `<button class="sw-pad" type="button" aria-pressed="${swSel === i}" data-sw="${i}"><i></i><small>${num}</small><b>${swEsc(m.nombre)}</b></button>`
+            : `<div class="sw-pad off" aria-hidden="true"><i></i><small>${num}</small></div>`;
+        }
+        pads.innerHTML = html;
+        pads.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => {
+          const i = +b.dataset.sw;
+          swSel = swSel === i ? null : i; swView = 0;
+          const v = document.getElementById('sw-vel');
+          if (v) { v.style.transition = 'none'; v.style.width = '0'; requestAnimationFrame(() => { v.style.transition = ''; v.style.width = swSel !== null ? (60 + Math.random() * 40) + '%' : '0'; }); }
+          pintarSoftware(); swPantalla(true);
+          const p = pads.querySelector(`[data-sw="${i}"]`); if (p) p.focus();
+        }));
+        const m = swSel !== null ? SOFTWARE[swSel] : null;
+        if (!m) { dentro.innerHTML = ''; return; }
+        const T = lang === 'es'
+          ? { dev: 'DEVICES', dl: 'DESCARGAR', gu: 'GUÍAS', guia: 'GUÍA' }
+          : { dev: 'DEVICES', dl: 'DOWNLOAD', gu: 'GUIDES', guia: 'GUIDE' };
+        dentro.innerHTML = `<div class="sw-in"><div>
+          <p class="sw-tt">${T.dev}</p>
+          <div class="sw-sub">${m.devices.map((d, i) => `<button class="sw-sp" type="button" data-dev="${i}"><small>M4L</small><b>${swEsc(d.nombre)}</b><small>${swEsc(d.tipo[lang])}</small></button>`).join('')}
+            <a class="sw-sp dl" href="${m.zip.url}" download><b>&gt; ${T.dl} ZIP</b><small>${swEsc(m.zip.nombre)} · ${m.zip.peso}</small></a></div>
+          <p class="sw-tt">${T.gu}</p>
+          <div class="sw-sub">${m.guias.map(g => `<a class="sw-sp g" href="${g.url}?lang=${lang}"><small>${T.guia}</small><b>${swEsc(g.titulo[lang])}</b><small>ES / EN · PDF</small></a>`).join('')}</div>
+          <div class="sw-req">${m.req[lang].map(r => `<span>${swEsc(r)}</span>`).join('')}</div>
+        </div>
+        <div class="sw-view"><figure><div class="sw-frame"><img id="sw-img" alt="" loading="lazy"></div><figcaption><span id="sw-c1"></span><span id="sw-c2"></span></figcaption></figure></div></div>`;
+        dentro.querySelectorAll('[data-dev]').forEach(b => {
+          const i = +b.dataset.dev;
+          b.addEventListener('mouseenter', () => swVer(i));
+          b.addEventListener('focus', () => swVer(i));
+          b.addEventListener('click', () => swVer(i));
+        });
+        swVer(swView);
+      } catch (err) { console.error('Software:', err); }
+    }
+    pintarSoftware(); swPantalla(false);
+
     // ── Idioma: inglés por defecto, español opcional ──
     const ES = {
   "label.work": "Obra",
+  "sw.intro": "Devices de Max for Live y patches de Max, gratis. Firmados y con guías en español e inglés.",
   "ag.up": "Próximos",
   "ag.past": "Pasados",
   "wk.f": "Instrumentación",
@@ -599,6 +715,7 @@
         ? 'Percusionista y artista sonoro afincado en Berna. Percusión acústica, electrónica en vivo e instrumentos de creación propia, en escena y en instalación.'
         : 'Percussionist and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.');
       pintarAgenda();
+      pintarSoftware(); swPantalla(false);
       document.querySelectorAll('[data-lang-opt]').forEach(sp =>
         sp.classList.toggle('on', sp.dataset.langOpt === l));
       try { localStorage.setItem('lang', l); } catch (e) {}
@@ -610,4 +727,7 @@
     let inicial = 'en';
     try { if (localStorage.getItem('lang') === 'es') inicial = 'es'; } catch (e) {}
     setLang(inicial);
+
+    // Las guías de Software enlazan de vuelta a /#software: abrir esa sección.
+    if (location.hash === '#software') showPage('software');
 

@@ -117,6 +117,20 @@ Los textos van en `index.html` (inglés, en `.bio-short` y `.bio-long`) y en el 
   Álvaro) y dos vídeos lado a lado; el de Bach empieza en 1:46 (`data-start="106"`).
 - Ficha técnica: «Instrumentation / Instrumentación» (no «Formación») y año solo si se sabe.
 
+## Software (dic 2026, diseño S1)
+- Página `#page-software` (enlace en el menú tras Media). Pads de sampler: **un pad por módulo** del banco A.
+  Los módulos están en la lista `SOFTWARE` de `main.js`: su posición es su pad (A01, A02...); `null` = pad apagado.
+  **A01 está reservado para Classificator** (aún sin terminar); Transient Detector va en A02.
+- Al pulsar un pad, la pantalla (VT323) escribe nombre y descripción, y debajo se abren: devices (al pasar el ratón
+  o pulsar, el visor enseña su captura), botón de descarga del zip y las guías. Requisitos en `req`.
+- Archivos: `software/<modulo>/` con el zip y las guías (`how-to-play.html`, `inside.html`); capturas en
+  `images/software/*.webp` (recortadas sin la franja negra de arriba, margen beige igual por los 4 lados).
+- Las guías son las HTML de Álvaro tal cual (su fondo propio), con un enlace fijo «← alvaro-ayuso.com» añadido
+  tras `<body>` que vuelve a `/#software` (el JS abre esa página si la URL trae `#software`). Se abren con
+  `?lang=es|en` según el idioma de la web. Si se regenera una guía, volver a copiarla y añadir el enlace.
+- El zip se sirve desde la propia web (Netlify). Cambiar a GitHub Releases = cambiar `zip.url`.
+- Licencia de lo publicado: CC BY-NC-SA 4.0 (gratis, citar, no vender, compartir igual).
+
 ## Menú en móvil (dic 2026)
 Por debajo de 600px los enlaces se pliegan tras un botón de tres rayas (`#nav-toggle`) junto al
 nombre; EN/ES se queda arriba a la derecha. En ordenador no cambia nada.

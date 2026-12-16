@@ -52,6 +52,7 @@
       <a href="#" data-page="agenda" data-i18n="nav.agenda">Agenda</a>
       <a href="#" data-page="bio">Bio</a>
       <a href="#" data-page="media" data-i18n="nav.media">Media</a>
+      <a href="#" data-page="software">Software</a>
       <a href="#" data-page="contact" data-i18n="nav.contact">Contact</a>
     </div>
     <button class="lang-switch" id="lang-switch" type="button" aria-label="Cambiar idioma"><span data-lang-opt="en">EN</span><span class="sep">/</span><span data-lang-opt="es">ES</span></button>
@@ -558,6 +559,29 @@
         </a>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ── SOFTWARE ── -->
+  <div class="page" id="page-software">
+    <div class="content-section">
+      <div class="section-label">Software</div>
+      <p class="sw-intro reveal" data-i18n="sw.intro">Max for Live devices and Max patches, free. Signed, with guides in English and Spanish.</p>
+
+      <!-- Software (diseño S1, dic 2026): pads de sampler, uno por módulo.
+           Los módulos NO se escriben aquí: están en la lista SOFTWARE de main.js,
+           y su posición en la lista es su pad (A01, A02...). -->
+      <div class="sw reveal" id="sw">
+        <div class="sw-top">
+          <div>
+            <div class="sw-bank" aria-hidden="true"><span class="on">BANK A</span><span>B</span><span>C</span><span>D</span></div>
+            <div class="sw-pads" id="sw-pads"></div>
+            <div class="sw-vel" aria-hidden="true"><u id="sw-vel"></u></div>
+          </div>
+          <div class="sw-scr" id="sw-scr" aria-live="polite"></div>
+        </div>
+        <div id="sw-in"></div>
+      </div>
     </div>
   </div>
 

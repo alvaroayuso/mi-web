@@ -561,3 +561,55 @@
       .rk-bc::after { animation: none; }
       .rk-mo, .rk-bc, .rk-media, .rk-cab path { transition: none; }
     }
+
+
+    /* ── Software (diseño S1, dic 2026) ──
+       Pads de sampler: uno por módulo (A01, A02...). Al pulsar, la pantalla
+       escribe qué es y debajo se abren sus devices, la descarga y las guías.
+       El visor enseña la captura del device sobre el que estás. */
+    .sw-intro { max-width: 62ch; color: var(--fg-faint); margin: -1rem 0 2.2rem; }
+    .sw { max-width: 1400px; }
+    .sw-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; align-items: start; }
+    .sw-bank { display: flex; gap: 6px; margin-bottom: 10px; font: 18px/1 'VT323', monospace; color: var(--fg-faint); }
+    .sw-bank span { border: 1px solid var(--hairline); padding: 5px 8px 3px; }
+    .sw-bank span.on { color: var(--fg); border-color: var(--fg); }
+    .sw-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .sw-pad { all: unset; box-sizing: border-box; container-type: inline-size; position: relative; aspect-ratio: 1; border: 1px solid var(--fg); padding: 9px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform .07s, background .15s, color .15s; }
+    .sw-pad small { font: 16px/1 'VT323', monospace; color: var(--fg-faint); }
+    .sw-pad b { font: 400 max(11px, 17.5cqi)/1.02 var(--font); letter-spacing: -.02em; }
+    .sw-pad i { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border: 1px solid var(--fg); border-radius: 50%; }
+    .sw-pad:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+    .sw-pad:active { transform: scale(.95); }
+    .sw-pad[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+    .sw-pad[aria-pressed="true"] small { color: rgba(11,11,11,0.67); }
+    .sw-pad[aria-pressed="true"] i { background: var(--bg); border-color: var(--bg); }
+    .sw-pad.off { border-color: var(--hairline); cursor: default; }
+    .sw-pad.off small { color: var(--hairline); } .sw-pad.off i { border-color: var(--hairline); }
+    .sw-vel { height: 4px; background: var(--hairline); margin-top: 10px; }
+    .sw-vel u { display: block; height: 100%; width: 0; background: var(--fg); transition: width .5s ease-out; }
+    .sw-scr { border: 1px solid var(--fg); padding: 14px 16px; font: 23px/1.15 'VT323', monospace; min-height: 236px; display: flex; flex-direction: column; gap: 2px; background: repeating-linear-gradient(0deg, rgba(236,233,225,.04) 0 2px, transparent 2px 4px); }
+    .sw-scr .dim { color: var(--fg-faint); }
+    .sw-cur { display: inline-block; width: .55em; height: 1em; background: var(--fg); vertical-align: -2px; animation: sw-bl 1s steps(1) infinite; }
+    @keyframes sw-bl { 50% { opacity: 0; } }
+    .sw-in { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 26px; animation: sw-in .35s ease; }
+    @keyframes sw-in { from { opacity: 0; transform: translateY(6px); } }
+    .sw-tt { font: 20px/1 'VT323', monospace; color: var(--fg-faint); margin: 0 0 10px; }
+    .sw-sub { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .sw-sp { all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid var(--fg); padding: 10px; min-height: 86px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; text-decoration: none; }
+    .sw-sp:hover, .sw-sp.on { background: var(--fg); color: var(--bg); }
+    .sw-sp:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+    .sw-sp b { font-weight: 400; line-height: 1.15; }
+    .sw-sp small { font: 16px/1 'VT323', monospace; opacity: .75; }
+    .sw-sp.g { border-style: dashed; }
+    .sw-sp.dl { grid-column: 1 / -1; min-height: 64px; flex-direction: row; align-items: center; }
+    .sw-sp.dl b { font: 24px/1 'VT323', monospace; }
+    .sw-req { font-size: 0.85rem; color: var(--fg-faint); display: grid; gap: 2px; }
+    .sw-view figure { margin: 0; }
+    .sw-frame { border: 1px solid var(--hairline); background: rgba(236,233,225,0.04); padding: 12px; display: grid; place-items: center; min-height: 200px; }
+    .sw-frame img { display: block; max-width: 100%; height: auto; max-height: 420px; }
+    .sw-view figcaption { display: flex; justify-content: space-between; gap: 10px; font: 18px/1 'VT323', monospace; color: var(--fg-faint); margin-top: 8px; }
+    /* Fondo oscuro detrás de pads, pantalla y botones: encima del vídeo se leían peor. */
+    .sw-pad:not([aria-pressed="true"]), .sw-scr, .sw-sp:not(:hover):not(.on), .sw-bank span { background-color: rgba(11,11,11,0.45); }
+    .sw-sp.dl { flex-wrap: wrap; column-gap: 16px; }
+    @media (max-width: 780px) { .sw-top, .sw-in { grid-template-columns: 1fr; } .sw-scr { min-height: 180px; } }
+    @media (prefers-reduced-motion: reduce) { .sw-pad, .sw-vel u, .sw-in { transition: none; animation: none; } .sw-cur { animation: none; } }
