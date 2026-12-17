@@ -120,7 +120,8 @@ Los textos van en `index.html` (inglés, en `.bio-short` y `.bio-long`) y en el 
 ## Software (dic 2026, diseño S1)
 - Página `#page-software` (enlace en el menú tras Media). Pads de sampler: **un pad por módulo** del banco A.
   Los módulos están en la lista `SOFTWARE` de `main.js`: su posición es su pad (A01, A02...); `null` = pad apagado.
-  **A01 está reservado para Classificator** (aún sin terminar); Transient Detector va en A02.
+  A01 Classificator (3 devices + patch standalone, 4 guías), A02 Transient Detector. Un device con `etiq` (p. ej. 'MAX')
+  no cuenta como device en la pantalla (sale «+ PATCH»); una guía con `para` lo enseña en su etiqueta.
 - Al pulsar un pad, la pantalla (VT323) escribe nombre y descripción, y debajo se abren: devices (al pasar el ratón
   o pulsar, el visor enseña su captura), botón de descarga del zip y las guías. Requisitos en `req`.
 - Archivos: `software/<modulo>/` con el zip y las guías (`how-to-play.html`, `inside.html`); capturas en
@@ -128,6 +129,7 @@ Los textos van en `index.html` (inglés, en `.bio-short` y `.bio-long`) y en el 
 - Las guías son las HTML de Álvaro tal cual (su fondo propio), con un enlace fijo «← alvaro-ayuso.com» añadido
   tras `<body>` que vuelve a `/#software` (el JS abre esa página si la URL trae `#software`). Se abren con
   `?lang=es|en` según el idioma de la web. Si se regenera una guía, volver a copiarla y añadir el enlace.
+- Los zips NO llevan guías (están en la web): devices, LICENSE.txt, Licenses/ y un PDF «Install - <módulo>.pdf».
 - El zip se sirve desde la propia web (Netlify). Cambiar a GitHub Releases = cambiar `zip.url`.
 - Licencia de lo publicado: CC BY-NC-SA 4.0 (gratis, citar, no vender, compartir igual).
 

@@ -469,18 +469,39 @@
     // ── Software (diseño S1, dic 2026) ──
     // Cada módulo es un pad del banco A. Su sitio en la lista es su pad: el
     // primero es A01, el segundo A02... Un hueco (null) deja el pad apagado.
-    // A01 queda reservado para Classificator, que aún no está terminado.
+    // A01 Classificator, A02 Transient Detector.
     // Para añadir un módulo: rellenar su hueco con el mismo formato que
     // Transient Detector. Textos que cambian por idioma: { en: '…', es: '…' }.
     const SOFTWARE = [
-      null, // A01: Classificator (pendiente)
+      {
+        nombre: 'Classificator',
+        linea: { en: 'Play by hitting things. A microphone hears the hit, recognises where it was and turns it into notes or movement.',
+                 es: 'Tocar golpeando objetos. Un micro oye el golpe, reconoce dónde ha sido y lo convierte en notas o en movimiento.' },
+        zip: { url: 'software/classificator/Classificator-v1.0.zip', nombre: 'Classificator v1.0', peso: '17.9 MB' },
+        devices: [
+          { nombre: 'DK Escucha', tipo: { en: 'Audio effect', es: 'Efecto de audio' }, img: 'images/software/dk-escucha.webp' },
+          { nombre: 'DK Notas', tipo: { en: 'MIDI effect', es: 'Efecto MIDI' }, img: 'images/software/dk-notas.webp' },
+          { nombre: 'DK Mapper', tipo: { en: 'Audio effect', es: 'Efecto de audio' }, img: 'images/software/dk-mapper.webp' },
+          { nombre: 'Classificator', etiq: 'MAX', tipo: { en: 'Max patch standalone', es: 'Max patch standalone' }, img: 'images/software/classificator-standalone.webp' }
+        ],
+        guias: [
+          { titulo: { en: 'How to play', es: 'Cómo tocar' }, para: 'M4L', url: 'software/classificator/how-to-play-m4l.html' },
+          { titulo: { en: 'Inside', es: 'Por dentro' }, para: 'M4L', url: 'software/classificator/inside-m4l.html' },
+          { titulo: { en: 'How to play', es: 'Cómo tocar' }, para: 'STANDALONE', url: 'software/classificator/how-to-play-standalone.html' },
+          { titulo: { en: 'Inside', es: 'Por dentro' }, para: 'STANDALONE', url: 'software/classificator/inside-standalone.html' }
+        ],
+        req: {
+          en: ['Devices: Ableton Live 12 with Max for Live. Nothing else to install: frozen, for Mac and Windows', 'Standalone: Max 9 (free to use) with FluCoMa, Data Knot and HIRT from the Package Manager', 'Free · CC BY-NC-SA 4.0', 'Built on Data Knot by Rodrigo Constanzo. Includes code from Data Knot, FluCoMa and HIRT (BSD 3-Clause)'],
+          es: ['Devices: Ableton Live 12 con Max for Live. No hay que instalar nada más: van congelados, para Mac y Windows', 'Standalone: Max 9 (gratis para usar) con FluCoMa, Data Knot y HIRT del Package Manager', 'Gratis · CC BY-NC-SA 4.0', 'Hecho sobre Data Knot de Rodrigo Constanzo. Incluye código de Data Knot, FluCoMa y HIRT (BSD de 3 cláusulas)']
+        }
+      },
       {
         nombre: 'Transient Detector',
         linea: { en: 'Two small devices. One hears a hit on a microphone, the other plays one MIDI note.',
                  es: 'Dos devices pequeños: uno oye un golpe en el micro y el otro toca una nota MIDI.' },
         // El zip se sirve desde la propia web. Si algún día se mueve a GitHub
         // Releases, basta con cambiar esta dirección.
-        zip: { url: 'software/transient-detector/Transient-Detector-v1.0.zip', nombre: 'Transient Detector v1.0', peso: '1.4 MB' },
+        zip: { url: 'software/transient-detector/Transient-Detector-v1.1.zip', nombre: 'Transient Detector v1.1', peso: '440 KB' },
         devices: [
           { nombre: 'Transient Listen', tipo: { en: 'Audio effect', es: 'Efecto de audio' }, img: 'images/software/transient-listen.webp' },
           { nombre: 'Transient Note', tipo: { en: 'MIDI effect', es: 'Efecto MIDI' }, img: 'images/software/transient-note.webp' }
@@ -518,7 +539,7 @@
       const n = SOFTWARE.filter(Boolean).length;
       const lineas = m
         ? [{ t: m.nombre.toUpperCase() },
-           { t: (lang === 'es' ? `${m.devices.length} DEVICES · ${m.guias.length} GUÍAS` : `${m.devices.length} DEVICES · ${m.guias.length} GUIDES`), d: 1 },
+           { t: `${m.devices.filter(d => !d.etiq).length} DEVICES${m.devices.some(d => d.etiq) ? ' + PATCH' : ''} · ${m.guias.length} ${lang === 'es' ? 'GUÍAS' : 'GUIDES'}`, d: 1 },
            { t: '' },
            ...m.linea[lang].toUpperCase().match(/.{1,30}(\s|$)/g).map(t => ({ t: t.trim() }))]
         : [{ t: 'SOFTWARE  A' }, { t: lang === 'es' ? `${n} ${n === 1 ? 'MÓDULO' : 'MÓDULOS'} · GRATIS` : `${n} ${n === 1 ? 'MODULE' : 'MODULES'} · FREE`, d: 1 }, { t: '' }, { t: lang === 'es' ? '> PULSA UN PAD' : '> PRESS A PAD' }];
@@ -562,10 +583,10 @@
           : { dev: 'DEVICES', dl: 'DOWNLOAD', gu: 'GUIDES', guia: 'GUIDE' };
         dentro.innerHTML = `<div class="sw-in"><div>
           <p class="sw-tt">${T.dev}</p>
-          <div class="sw-sub">${m.devices.map((d, i) => `<button class="sw-sp" type="button" data-dev="${i}"><small>M4L</small><b>${swEsc(d.nombre)}</b><small>${swEsc(d.tipo[lang])}</small></button>`).join('')}
+          <div class="sw-sub">${m.devices.map((d, i) => `<button class="sw-sp" type="button" data-dev="${i}"><small>${d.etiq || 'M4L'}</small><b>${swEsc(d.nombre)}</b><small>${swEsc(d.tipo[lang])}</small></button>`).join('')}
             <a class="sw-sp dl" href="${m.zip.url}" download><b>&gt; ${T.dl} ZIP</b><small>${swEsc(m.zip.nombre)} · ${m.zip.peso}</small></a></div>
           <p class="sw-tt">${T.gu}</p>
-          <div class="sw-sub">${m.guias.map(g => `<a class="sw-sp g" href="${g.url}?lang=${lang}"><small>${T.guia}</small><b>${swEsc(g.titulo[lang])}</b><small>ES / EN · PDF</small></a>`).join('')}</div>
+          <div class="sw-sub">${m.guias.map(g => `<a class="sw-sp g" href="${g.url}?lang=${lang}"><small>${T.guia}${g.para ? ' · ' + g.para : ''}</small><b>${swEsc(g.titulo[lang])}</b><small>ES / EN · PDF</small></a>`).join('')}</div>
           <div class="sw-req">${m.req[lang].map(r => `<span>${swEsc(r)}</span>`).join('')}</div>
         </div>
         <div class="sw-view"><figure><div class="sw-frame"><img id="sw-img" alt="" loading="lazy"></div><figcaption><span id="sw-c1"></span><span id="sw-c2"></span></figcaption></figure></div></div>`;
