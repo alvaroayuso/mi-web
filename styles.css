@@ -613,3 +613,33 @@
     .sw-sp.dl { flex-wrap: wrap; column-gap: 16px; }
     @media (max-width: 780px) { .sw-top, .sw-in { grid-template-columns: 1fr; } .sw-scr { min-height: 180px; } }
     @media (prefers-reduced-motion: reduce) { .sw-pad, .sw-vel u, .sw-in { transition: none; animation: none; } .sw-cur { animation: none; } }
+
+    /* ══ Repaso móvil (17 dic 2026) ══ */
+    /* Software: devices y captura arriba; descarga, guías y requisitos debajo (requisitos al final en móvil). */
+    .sw-in { grid-template-areas: "a v" "b v"; align-items: start; }
+    .sw-a { grid-area: a; } .sw-b { grid-area: b; } .sw-view { grid-area: v; }
+    .sw-frame { min-height: 0; }                      /* el marco se ajusta al tamaño de la captura */
+    @media (max-width: 780px) {
+      .sw-in { grid-template-areas: "a" "v" "b"; gap: 14px; }
+      .sw-a .sw-sub { margin-bottom: 0; }
+      .sw-frame { padding: 8px; }
+      .sw-scr { font-size: 20px; min-height: 0; }
+      .sw-req { margin-top: 6px; }
+    }
+    /* Portada: fotos en mosaico de dos columnas y sin pies en móvil. */
+    @media (max-width: 560px) {
+      .gallery-sec { padding-left: 1rem; padding-right: 1rem; }
+      .gallery { column-count: 2; column-gap: 0.5rem; }
+      .gallery figure { margin-bottom: 0.5rem; }
+      .gallery figcaption { display: none; }
+    }
+    /* Agenda: pasados más pequeños en móvil para que no se partan tanto. */
+    @media (max-width: 600px) {
+      .ag-tape { grid-template-columns: 26px 1fr; }
+      .ag-in { --ag-row: 24px; padding: 0 12px var(--ag-row); }
+      .ag-d, .ag-tx { font-size: 20px; }
+      .ag-yr { font-size: 17px; }
+    }
+    /* Work: títulos del mosaico que caben en casillas estrechas. */
+    @media (max-width: 600px) { .mz-t { font-size: 21px; overflow-wrap: anywhere; } }
+    @media (hover: none) { .gallery figcaption { display: none; } }

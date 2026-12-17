@@ -175,3 +175,11 @@ nombre; EN/ES se queda arriba a la derecha. En ordenador no cambia nada.
 
 ## Flujo de trabajo
 Editar → revisar → `git add .` → `git commit -m "mensaje corto y claro"` → `git push`. Netlify republica en ~1 min. No hace falta autenticación en cada push (guardada en el Llavero).
+
+## Direcciones por sección (dic 2026)
+- Cada sección tiene su URL: `/`, `/projects`, `/work`, `/agenda`, `/bio`, `/media`, `/software`, `/contact`.
+  El menú usa `history.pushState` (`showPage` en `main.js`, lista `PAGINAS`); atrás/adelante funcionan (`popstate`).
+- Netlify sirve `index.html` en todas por `_redirects` (reglas `200!`). `index.html` lleva `<base href="/">`
+  para que las rutas relativas (images/, software/...) partan siempre de la raíz.
+- La antigua `/#software` sigue funcionando. Para añadir una sección: id en `PAGINAS`, título en `TITULOS`,
+  línea en `_redirects` y en `sitemap.xml`.

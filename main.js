@@ -102,7 +102,23 @@
     const pages = document.querySelectorAll('.page');
     const navLinks = document.querySelectorAll('[data-page]');
 
-    function showPage(id) {
+    // Cada sección tiene su dirección: /, /projects, /work, /agenda, /bio, /media,
+    // /software, /contact. Netlify sirve index.html en todas (ver _redirects).
+    const PAGINAS = ['home', 'projects', 'work', 'agenda', 'bio', 'media', 'software', 'contact'];
+    const TITULOS = { projects: 'Projects', work: 'Work', agenda: 'Agenda', bio: 'Bio', media: 'Media', software: 'Software', contact: 'Contact' };
+    function rutaDe(id) { return id === 'home' ? '/' : '/' + id; }
+    function paginaDeRuta() {
+      const p = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (PAGINAS.includes(p)) return p;
+      const h = location.hash.replace('#', '');          // enlaces viejos del tipo /#software
+      return PAGINAS.includes(h) ? h : 'home';
+    }
+    function showPage(id, empujar = true) {
+      if (!PAGINAS.includes(id)) id = 'home';
+      if (empujar && location.pathname !== rutaDe(id)) history.pushState({ p: id }, '', rutaDe(id));
+      document.title = TITULOS[id] ? TITULOS[id] + ' · Álvaro Ayuso' : 'Álvaro Ayuso';
+      const can = document.querySelector('link[rel="canonical"]');
+      if (can) can.href = 'https://alvaro-ayuso.com' + rutaDe(id);
       pages.forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + id).classList.add('active');
       window.scrollTo({ top: 0 });
@@ -136,6 +152,7 @@
 
     navLinks.forEach(link => {
       link.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;   // abrir en pestaña nueva
         e.preventDefault();
         showPage(link.dataset.page);
       });
@@ -581,10 +598,12 @@
         const T = lang === 'es'
           ? { dev: 'DEVICES', dl: 'DESCARGAR', gu: 'GUÍAS', guia: 'GUÍA' }
           : { dev: 'DEVICES', dl: 'DOWNLOAD', gu: 'GUIDES', guia: 'GUIDE' };
-        dentro.innerHTML = `<div class="sw-in"><div>
+        dentro.innerHTML = `<div class="sw-in"><div class="sw-a">
           <p class="sw-tt">${T.dev}</p>
-          <div class="sw-sub">${m.devices.map((d, i) => `<button class="sw-sp" type="button" data-dev="${i}"><small>${d.etiq || 'M4L'}</small><b>${swEsc(d.nombre)}</b><small>${swEsc(d.tipo[lang])}</small></button>`).join('')}
-            <a class="sw-sp dl" href="${m.zip.url}" download><b>&gt; ${T.dl} ZIP</b><small>${swEsc(m.zip.nombre)} · ${m.zip.peso}</small></a></div>
+          <div class="sw-sub">${m.devices.map((d, i) => `<button class="sw-sp" type="button" data-dev="${i}"><small>${d.etiq || 'M4L'}</small><b>${swEsc(d.nombre)}</b><small>${swEsc(d.tipo[lang])}</small></button>`).join('')}</div>
+        </div>
+        <div class="sw-b">
+          <div class="sw-sub"><a class="sw-sp dl" href="${m.zip.url}" download><b>&gt; ${T.dl} ZIP</b><small>${swEsc(m.zip.nombre)} · ${m.zip.peso}</small></a></div>
           <p class="sw-tt">${T.gu}</p>
           <div class="sw-sub">${m.guias.map(g => `<a class="sw-sp g" href="${g.url}?lang=${lang}"><small>${T.guia}${g.para ? ' · ' + g.para : ''}</small><b>${swEsc(g.titulo[lang])}</b><small>ES / EN · PDF</small></a>`).join('')}</div>
           <div class="sw-req">${m.req[lang].map(r => `<span>${swEsc(r)}</span>`).join('')}</div>
@@ -749,6 +768,7 @@
     try { if (localStorage.getItem('lang') === 'es') inicial = 'es'; } catch (e) {}
     setLang(inicial);
 
-    // Las guías de Software enlazan de vuelta a /#software: abrir esa sección.
-    if (location.hash === '#software') showPage('software');
+    // Abrir la sección que pide la dirección (/software, o la antigua /#software).
+    { const p0 = paginaDeRuta(); history.replaceState({ p: p0 }, '', rutaDe(p0)); if (p0 !== 'home') showPage(p0, false); }
+    window.addEventListener('popstate', () => showPage(paginaDeRuta(), false));
 

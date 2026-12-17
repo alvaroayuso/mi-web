@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- Cada sección tiene su dirección (/software, /agenda...): las rutas relativas parten siempre de la raíz. -->
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Álvaro Ayuso</title>
   <meta name="description" content="Percussionist and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.">
@@ -43,17 +45,17 @@
   <div class="bg-overlay"></div>
 
   <nav>
-    <a class="nav-name" href="#" data-page="home">Álvaro Ayuso</a>
+    <a class="nav-name" href="/" data-page="home">Álvaro Ayuso</a>
     <!-- Menú de tres rayas: solo se ve en móvil (ver styles.css, "Mobile nav"). -->
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-links" id="nav-links">
-      <a href="#" data-page="projects" data-i18n="nav.projects">Projects</a>
-      <a href="#" data-page="work" data-i18n="nav.work">Work</a>
-      <a href="#" data-page="agenda" data-i18n="nav.agenda">Agenda</a>
-      <a href="#" data-page="bio">Bio</a>
-      <a href="#" data-page="media" data-i18n="nav.media">Media</a>
-      <a href="#" data-page="software">Software</a>
-      <a href="#" data-page="contact" data-i18n="nav.contact">Contact</a>
+      <a href="/projects" data-page="projects" data-i18n="nav.projects">Projects</a>
+      <a href="/work" data-page="work" data-i18n="nav.work">Work</a>
+      <a href="/agenda" data-page="agenda" data-i18n="nav.agenda">Agenda</a>
+      <a href="/bio" data-page="bio">Bio</a>
+      <a href="/media" data-page="media" data-i18n="nav.media">Media</a>
+      <a href="/software" data-page="software">Software</a>
+      <a href="/contact" data-page="contact" data-i18n="nav.contact">Contact</a>
     </div>
     <button class="lang-switch" id="lang-switch" type="button" aria-label="Cambiar idioma"><span data-lang-opt="en">EN</span><span class="sep">/</span><span data-lang-opt="es">ES</span></button>
   </nav>
@@ -75,56 +77,56 @@
     <div class="gallery-sec">
       <div class="gallery">
         <figure class="reveal has-caption" data-i18n-cap="cap.garyberger">
-          <img src="images/garyberger.webp" srcset="images/garyberger-480.webp 480w, images/garyberger-900.webp 900w, images/garyberger.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Gary Berger, 31 mal lösen · Piñas, platos y patches">
+          <img src="images/garyberger.webp" srcset="images/garyberger-480.webp 480w, images/garyberger-900.webp 900w, images/garyberger.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Gary Berger, 31 mal lösen · Piñas, platos y patches">
           <figcaption>Gary Berger, 31 mal lösen · Piñas, platos y patches</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.marianito-1">
-          <img src="images/marianito-1.webp" srcset="images/marianito-1-480.webp 480w, images/marianito-1-900.webp 900w, images/marianito-1.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
+          <img src="images/marianito-1.webp" srcset="images/marianito-1-480.webp 480w, images/marianito-1-900.webp 900w, images/marianito-1.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
           <figcaption>Marianito Rojo at the Troubadour, London</figcaption>
         </figure>
-        <figure class="reveal"><img src="images/Feller-2.webp" srcset="images/Feller-2-480.webp 480w, images/Feller-2-900.webp 900w, images/Feller-2.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt=""></figure>
+        <figure class="reveal"><img src="images/Feller-2.webp" srcset="images/Feller-2-480.webp 480w, images/Feller-2-900.webp 900w, images/Feller-2.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt=""></figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.saintleo">
-          <img src="images/saintleo.webp" srcset="images/saintleo-480.webp 480w, images/saintleo-900.webp 900w, images/saintleo.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="SaintLeo · Piñas, platos y patches">
+          <img src="images/saintleo.webp" srcset="images/saintleo-480.webp 480w, images/saintleo-900.webp 900w, images/saintleo.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="SaintLeo · Piñas, platos y patches">
           <figcaption>SaintLeo · Piñas, platos y patches</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.solo-5">
-          <img src="images/solo-5.webp" srcset="images/solo-5-480.webp 480w, images/solo-5-900.webp 900w, images/solo-5.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Naturstudium, residency with Luis Tabuenca, Fabra i Coats, Barcelona">
+          <img src="images/solo-5.webp" srcset="images/solo-5-480.webp 480w, images/solo-5-900.webp 900w, images/solo-5.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Naturstudium, residency with Luis Tabuenca, Fabra i Coats, Barcelona">
           <figcaption>Naturstudium, residency with Luis Tabuenca, Fabra i Coats, Barcelona</figcaption>
         </figure>
-        <figure class="reveal"><img src="images/Feller-3.webp" srcset="images/Feller-3-480.webp 480w, images/Feller-3-900.webp 900w, images/Feller-3.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt=""></figure>
+        <figure class="reveal"><img src="images/Feller-3.webp" srcset="images/Feller-3-480.webp 480w, images/Feller-3-900.webp 900w, images/Feller-3.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt=""></figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.so-primari">
-          <img src="images/so-primari.webp" srcset="images/so-primari-480.webp 480w, images/so-primari-900.webp 900w, images/so-primari.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="María Amor, So primari · Piñas, platos y patches">
+          <img src="images/so-primari.webp" srcset="images/so-primari-480.webp 480w, images/so-primari-900.webp 900w, images/so-primari.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="María Amor, So primari · Piñas, platos y patches">
           <figcaption>María Amor, So primari · Piñas, platos y patches</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.marianito-2">
-          <img src="images/marianito-2.webp" srcset="images/marianito-2-480.webp 480w, images/marianito-2-900.webp 900w, images/marianito-2.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
+          <img src="images/marianito-2.webp" srcset="images/marianito-2-480.webp 480w, images/marianito-2-900.webp 900w, images/marianito-2.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
           <figcaption>Marianito Rojo at the Troubadour, London</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.Feller-4">
-          <img src="images/Feller-4.webp" srcset="images/Feller-4-480.webp 480w, images/Feller-4-900.webp 900w, images/Feller-4.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Cort Lippe, Duo for Cajón and Computer">
+          <img src="images/Feller-4.webp" srcset="images/Feller-4-480.webp 480w, images/Feller-4-900.webp 900w, images/Feller-4.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Cort Lippe, Duo for Cajón and Computer">
           <figcaption>Cort Lippe, Duo for Cajón and Computer</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.shlomowitz">
-          <img src="images/shlomowitz.webp" srcset="images/shlomowitz-480.webp 480w, images/shlomowitz-900.webp 900w, images/shlomowitz.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Matthew Shlomowitz, Popular Contexts 8">
+          <img src="images/shlomowitz.webp" srcset="images/shlomowitz-480.webp 480w, images/shlomowitz-900.webp 900w, images/shlomowitz.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Matthew Shlomowitz, Popular Contexts 8">
           <figcaption>Matthew Shlomowitz, Popular Contexts 8</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.solo-7">
-          <img src="images/solo-7.webp" srcset="images/solo-7-480.webp 480w, images/solo-7-900.webp 900w, images/solo-7.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Entre pulsos y paisajes at La Lonja, Logroño">
+          <img src="images/solo-7.webp" srcset="images/solo-7-480.webp 480w, images/solo-7-900.webp 900w, images/solo-7.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Entre pulsos y paisajes at La Lonja, Logroño">
           <figcaption>Entre pulsos y paisajes at La Lonja, Logroño</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.marianito-3">
-          <img src="images/marianito-3.webp" srcset="images/marianito-3-480.webp 480w, images/marianito-3-900.webp 900w, images/marianito-3.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
+          <img src="images/marianito-3.webp" srcset="images/marianito-3-480.webp 480w, images/marianito-3-900.webp 900w, images/marianito-3.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
           <figcaption>Marianito Rojo at the Troubadour, London</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.Feller-5">
-          <img src="images/Feller-5.webp" srcset="images/Feller-5-480.webp 480w, images/Feller-5-900.webp 900w, images/Feller-5.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Tom Cage">
+          <img src="images/Feller-5.webp" srcset="images/Feller-5-480.webp 480w, images/Feller-5-900.webp 900w, images/Feller-5.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Tom Cage">
           <figcaption>Tom Cage</figcaption>
         </figure>
         <figure class="reveal has-caption" data-i18n-cap="cap.marianito-5">
-          <img src="images/marianito-5.webp" srcset="images/marianito-5-480.webp 480w, images/marianito-5-900.webp 900w, images/marianito-5.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
+          <img src="images/marianito-5.webp" srcset="images/marianito-5-480.webp 480w, images/marianito-5-900.webp 900w, images/marianito-5.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt="Marianito Rojo at the Troubadour, London">
           <figcaption>Marianito Rojo at the Troubadour, London</figcaption>
         </figure>
-        <figure class="reveal"><img src="images/Feller-6.webp" srcset="images/Feller-6-480.webp 480w, images/Feller-6-900.webp 900w, images/Feller-6.webp 1800w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 31vw" loading="lazy" alt=""></figure>
+        <figure class="reveal"><img src="images/Feller-6.webp" srcset="images/Feller-6-480.webp 480w, images/Feller-6-900.webp 900w, images/Feller-6.webp 1800w" sizes="(max-width: 900px) 48vw, 31vw" loading="lazy" alt=""></figure>
       </div>
     </div>
   </div>
