@@ -486,14 +486,14 @@
     // ── Software (diseño S1, dic 2026) ──
     // Cada módulo es un pad del banco A. Su sitio en la lista es su pad: el
     // primero es A01, el segundo A02... Un hueco (null) deja el pad apagado.
-    // A01 Classificator, A02 Transient Detector.
+    // A01 Classificator, A02 Transient Detector, A03 MidiVideoControl.
     // Para añadir un módulo: rellenar su hueco con el mismo formato que
     // Transient Detector. Textos que cambian por idioma: { en: '…', es: '…' }.
     const SOFTWARE = [
       {
         nombre: 'Classificator',
-        linea: { en: 'Play by hitting things. A microphone hears the hit, recognises where it was and turns it into notes or movement.',
-                 es: 'Tocar golpeando objetos. Un micro oye el golpe, reconoce dónde ha sido y lo convierte en notas o en movimiento.' },
+        linea: { en: 'A hit classifier you train yourself. Record examples of each sound (a drumhead, a can, the table) and it learns to tell them apart by their timbre. Then you decide what each one does: play MIDI notes, or generate an envelope, a movement you can map to anything you like.',
+                 es: 'Un clasificador de golpes que entrenas tú. Grabas ejemplos de cada sonido (un parche, una lata, la mesa) y aprende a distinguirlos por su timbre. Luego decides qué hace cada uno: tocar notas MIDI o generar una envolvente, un movimiento que puedes mapear a lo que quieras.' },
         zip: { url: 'software/classificator/Classificator-v1.0.zip', nombre: 'Classificator v1.0', peso: '17.9 MB' },
         devices: [
           { nombre: 'DK Escucha', tipo: { en: 'Audio effect', es: 'Efecto de audio' }, img: 'images/software/dk-escucha.webp' },
@@ -514,11 +514,11 @@
       },
       {
         nombre: 'Transient Detector',
-        linea: { en: 'Two small devices. One hears a hit on a microphone, the other plays one MIDI note.',
-                 es: 'Dos devices pequeños: uno oye un golpe en el micro y el otro toca una nota MIDI.' },
+        linea: { en: 'Turns anything you hit into a trigger. Transient Listen recognises transients: the hits, those sudden peaks of volume that stand out from everything else the microphone hears. Transient Note plays one MIDI note for each, always the same or changing from one hit to the next.',
+                 es: 'Convierte cualquier cosa que golpees en un disparador. Transient Listen reconoce los transitorios: los golpes, esos picos de volumen repentinos que destacan sobre todo lo demás que oye el micro. Transient Note toca una nota MIDI con cada uno, siempre la misma o cambiando de un golpe a otro.' },
         // El zip se sirve desde la propia web. Si algún día se mueve a GitHub
         // Releases, basta con cambiar esta dirección.
-        zip: { url: 'software/transient-detector/Transient-Detector-v1.1.zip', nombre: 'Transient Detector v1.1', peso: '440 KB' },
+        zip: { url: 'software/transient-detector/Transient-Detector-v1.0.zip', nombre: 'Transient Detector v1.0', peso: '420 KB' },
         devices: [
           { nombre: 'Transient Listen', tipo: { en: 'Audio effect', es: 'Efecto de audio' }, img: 'images/software/transient-listen.webp' },
           { nombre: 'Transient Note', tipo: { en: 'MIDI effect', es: 'Efecto MIDI' }, img: 'images/software/transient-note.webp' }
@@ -531,6 +531,20 @@
           en: ['Ableton Live 12 with Max for Live', 'Nothing else to install: frozen, for Mac and Windows', 'Free · CC BY-NC-SA 4.0', 'Includes code from Data Knot and FluCoMa (BSD 3-Clause)'],
           es: ['Ableton Live 12 con Max for Live', 'No hay que instalar nada más: van congelados, para Mac y Windows', 'Gratis · CC BY-NC-SA 4.0', 'Incluye código de Data Knot y FluCoMa (BSD de 3 cláusulas)']
         }
+      },
+      {
+        nombre: 'MidiVideoControl',
+        pad: ['MidiVideo', 'Control'],   // nombre partido en el pad, que no cabe en una línea
+        linea: { en: 'Control your videos with MIDI. Every note fires a clip or an image.',
+                 es: 'Controla tus vídeos con MIDI. Cada nota lanza un clip o una imagen.' },
+        zip: { url: 'software/midivideocontrol/MidiVideoControl-v1.0.zip', nombre: 'MidiVideoControl v1.0', peso: '100 KB' },
+        devices: [
+          { nombre: 'MidiVideoControl', tipo: { en: 'MIDI effect', es: 'Efecto MIDI' }, img: 'images/software/midivideocontrol.webp' }
+        ],
+        guias: [
+          { titulo: { en: 'How to play', es: 'Cómo tocar' }, url: 'software/midivideocontrol/how-to-play.html' }
+        ],
+        req: { en: [], es: [] }
       }
     ];
     const SW_PADS = 8;
@@ -556,9 +570,9 @@
       const n = SOFTWARE.filter(Boolean).length;
       const lineas = m
         ? [{ t: m.nombre.toUpperCase() },
-           { t: `${m.devices.filter(d => !d.etiq).length} DEVICES${m.devices.some(d => d.etiq) ? ' + PATCH' : ''} · ${m.guias.length} ${lang === 'es' ? 'GUÍAS' : 'GUIDES'}`, d: 1 },
+           { t: (() => { const n = m.devices.filter(d => !d.etiq).length, g = m.guias.length; return `${n} ${lang === 'es' ? (n === 1 ? 'DISPOSITIVO MAX FOR LIVE' : 'DISPOSITIVOS MAX FOR LIVE') : (n === 1 ? 'MAX FOR LIVE DEVICE' : 'MAX FOR LIVE DEVICES')}${m.devices.some(d => d.etiq) ? ' + PATCH' : ''} · ${g} ${lang === 'es' ? (g === 1 ? 'GUÍA' : 'GUÍAS') : (g === 1 ? 'GUIDE' : 'GUIDES')}`; })(), d: 1 },
            { t: '' },
-           ...m.linea[lang].toUpperCase().match(/.{1,30}(\s|$)/g).map(t => ({ t: t.trim() }))]
+           { t: m.linea[lang].toUpperCase() }]
         : [{ t: 'SOFTWARE  A' }, { t: lang === 'es' ? `${n} ${n === 1 ? 'MÓDULO' : 'MÓDULOS'} · GRATIS` : `${n} ${n === 1 ? 'MODULE' : 'MODULES'} · FREE`, d: 1 }, { t: '' }, { t: lang === 'es' ? '> PULSA UN PAD' : '> PRESS A PAD' }];
       if (animar) swEscribir(lineas);
       else { clearInterval(swTw); const el = document.getElementById('sw-scr'); if (el) el.innerHTML = lineas.map(l => `<div class="${l.d ? 'dim' : ''}">${swEsc(l.t)}</div>`).join(''); }
@@ -581,7 +595,7 @@
         for (let i = 0; i < SW_PADS; i++) {
           const m = SOFTWARE[i], num = 'A0' + (i + 1);
           html += m
-            ? `<button class="sw-pad" type="button" aria-pressed="${swSel === i}" data-sw="${i}"><i></i><small>${num}</small><b>${swEsc(m.nombre)}</b></button>`
+            ? `<button class="sw-pad" type="button" aria-pressed="${swSel === i}" data-sw="${i}"><i></i><small>${num}</small><b>${m.pad ? m.pad.map(swEsc).join('<br>') : swEsc(m.nombre)}</b></button>`
             : `<div class="sw-pad off" aria-hidden="true"><i></i><small>${num}</small></div>`;
         }
         pads.innerHTML = html;
@@ -606,7 +620,6 @@
           <div class="sw-sub"><a class="sw-sp dl" href="${m.zip.url}" download><b>&gt; ${T.dl} ZIP</b><small>${swEsc(m.zip.nombre)} · ${m.zip.peso}</small></a></div>
           <p class="sw-tt">${T.gu}</p>
           <div class="sw-sub">${m.guias.map(g => `<a class="sw-sp g" href="${g.url}?lang=${lang}"><small>${T.guia}${g.para ? ' · ' + g.para : ''}</small><b>${swEsc(g.titulo[lang])}</b><small>ES / EN · PDF</small></a>`).join('')}</div>
-          <div class="sw-req">${m.req[lang].map(r => `<span>${swEsc(r)}</span>`).join('')}</div>
         </div>
         <div class="sw-view"><figure><div class="sw-frame"><img id="sw-img" alt="" loading="lazy"></div><figcaption><span id="sw-c1"></span><span id="sw-c2"></span></figcaption></figure></div></div>`;
         dentro.querySelectorAll('[data-dev]').forEach(b => {

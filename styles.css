@@ -603,7 +603,6 @@
     .sw-sp.g { border-style: dashed; }
     .sw-sp.dl { grid-column: 1 / -1; min-height: 64px; flex-direction: row; align-items: center; }
     .sw-sp.dl b { font: 24px/1 'VT323', monospace; }
-    .sw-req { font-size: 0.85rem; color: var(--fg-faint); display: grid; gap: 2px; }
     .sw-view figure { margin: 0; }
     .sw-frame { border: 1px solid var(--hairline); background: rgba(236,233,225,0.04); padding: 12px; display: grid; place-items: center; min-height: 200px; }
     .sw-frame img { display: block; max-width: 100%; height: auto; max-height: 420px; }
@@ -624,7 +623,6 @@
       .sw-a .sw-sub { margin-bottom: 0; }
       .sw-frame { padding: 8px; }
       .sw-scr { font-size: 20px; min-height: 0; }
-      .sw-req { margin-top: 6px; }
     }
     /* Portada: fotos en mosaico de dos columnas y sin pies en móvil. */
     @media (max-width: 560px) {
