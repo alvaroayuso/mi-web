@@ -2,34 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alvaro-ayuso.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/projects</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/work</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/agenda</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/bio</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/media</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/software</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://alvaro-ayuso.com/contact</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alvaro-ayuso.com/projects/solo</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alvaro-ayuso.com/projects/pinas</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alvaro-ayuso.com/projects/valvanera</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alvaro-ayuso.com/projects/marianito-rojo</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alvaro-ayuso.com/projects/tibor-kovacs</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://alvaro-ayuso.com/projects/paramo</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

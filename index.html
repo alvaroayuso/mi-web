@@ -6,7 +6,7 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Álvaro Ayuso</title>
-  <meta name="description" content="Percussionist and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.">
+  <meta name="description" content="Percussionist, composer and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.">
   <link rel="canonical" href="https://alvaro-ayuso.com/">
 
   <!-- Tarjeta al pegar el enlace en un correo, WhatsApp, Instagram, etc. -->
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Álvaro Ayuso">
   <meta property="og:url" content="https://alvaro-ayuso.com/">
   <meta property="og:title" content="Álvaro Ayuso">
-  <meta property="og:description" content="Percussionist and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.">
+  <meta property="og:description" content="Percussionist, composer and sound artist based in Bern. Acoustic percussion, live electronics and self-built instruments, on stage and in installation.">
   <meta property="og:image" content="https://alvaro-ayuso.com/images/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -64,10 +64,12 @@
   <div class="page active" id="page-home">
     <header class="hero">
       <h1>Álvaro Ayuso</h1>
-      <div class="role" data-i18n="hero.role">Percussion<span class="sep-rol"> · </span>Live Electronics<span class="sep-rol"> · </span>Sound Art</div>
+      <div class="role" data-i18n="hero.role">Percussion<span class="sep-rol"> · </span>Composition<span class="sep-rol"> · </span>Live Electronics<span class="sep-rol"> · </span>Sound Art</div>
+      <!-- Lleva al tráiler de debajo y lo pone en marcha (main.js, "Portada"). -->
+      <button class="hero-play" id="hero-play" type="button"><span data-i18n="hero.play">Watch the trailer</span></button>
     </header>
     <section class="teaser-sec">
-      <div class="hero-teaser">
+      <div class="hero-teaser" id="hero-teaser">
         <div class="lite" data-id="pK7y1Gb-qUY" role="button" tabindex="0"
              aria-label="Play trailer" style="background-image:url('https://i.ytimg.com/vi/pK7y1Gb-qUY/maxresdefault.jpg')">
           <span class="play"></span>
@@ -197,6 +199,8 @@
             <p data-i18n="w1.p">A piece for tom, pedal and MIDI controller inspired by John Cage's ideas of indeterminacy and performer agency. The electronic system introduces controlled unpredictability, allowing the performer to influence the structure and evolution of the piece in real time.</p>
             <dl class="mz-fx">
               <dt data-i18n="wk.f">Instrumentation</dt><dd data-i18n="w1.f">tom, pedal and MIDI controller</dd>
+              <dt data-i18n="rk.dur">Duration</dt><dd>6 min</dd>
+              <dt data-i18n="wk.y">Year</dt><dd>2025</dd>
             </dl>
           </div>
           <div class="mz-media">
@@ -207,7 +211,7 @@
         <div class="mz-pan" id="mz-manta" data-obra="manta">
           <div class="mz-info">
             <h3 data-i18n="w2.h">Manta</h3>
-            <p data-i18n="w2.p">For vibraphone and electronics, inspired by Stockhausen's <em>Mantra</em> and its use of ring modulation. The idea is translated to the vibraphone, exploring how modulation can transform the instrument's sound and harmonic character.</p>
+            <p data-i18n="w2.p">For vibraphone and live electronics, after Stockhausen's <em>Mantra</em>, in which two pianos are ring-modulated. I take that procedure to the vibraphone: the modulation rearranges its spectrum and, with it, the whole harmonic colour of the instrument.</p>
             <dl class="mz-fx">
               <dt data-i18n="wk.f">Instrumentation</dt><dd data-i18n="w2.f">vibraphone and live electronics</dd>
             </dl>
@@ -297,7 +301,7 @@
           </div>
         </div>
 
-        <div class="rk-pan" id="rk-hybrid" data-pr="hybrid">
+        <div class="rk-pan rk-pan--2v" id="rk-hybrid" data-pr="hybrid">
           <div class="rk-info">
             <h3 data-tw data-i18n="i1.h">Free Improvisation for Percussion and Live Electronics</h3>
             <p class="rk-me" data-tw data-i18n="rk.hy.m">Solo · 20 to 50 min</p>
@@ -312,38 +316,46 @@
             </div>
           </div>
           <div class="rk-media">
-            <div class="video-wrap"><div class="lite" data-id="-wozCsaUd9M" role="button" tabindex="0" aria-label="Play: Free Improvisation for Percussion and Live Electronics" style="background-image:url('https://i.ytimg.com/vi/-wozCsaUd9M/maxresdefault.jpg')"><span class="play"></span></div></div>
+            <div>
+              <div class="video-wrap"><div class="lite" data-id="9O8goCzeI5Q" role="button" tabindex="0" aria-label="Play: Solo · teaser" style="background-image:url('https://i.ytimg.com/vi/9O8goCzeI5Q/maxresdefault.jpg')"><span class="play"></span></div></div>
+              <div class="rk-vc" data-i18n="rk.hy.v1">Teaser · 1 min</div>
+            </div>
+            <div>
+              <div class="video-wrap"><div class="lite" data-id="-wozCsaUd9M" role="button" tabindex="0" aria-label="Play: Solo · full improvisation" style="background-image:url('https://i.ytimg.com/vi/-wozCsaUd9M/maxresdefault.jpg')"><span class="play"></span></div></div>
+              <div class="rk-vc" data-i18n="rk.hy.v2">Full improvisation · 16 min</div>
+            </div>
           </div>
         </div>
 
-        <div class="rk-pan" id="rk-pinas" data-pr="pinas">
+        <div class="rk-pan rk-pan--vl" id="rk-pinas" data-pr="pinas">
           <div class="rk-info">
             <h3 data-tw data-i18n="pp.h">Piñas, platos y patches</h3>
             <p class="rk-me" data-tw data-i18n="pp.m">Recital for percussion, live electronics and video</p>
             <div class="rk-text" data-i18n="pp.p">
-              <p>A recital for percussion, live electronics and video about the relationship between human beings and technology.</p>
+              <p>A recital that goes from pine cones and ceramic plates to digital synthesis, with percussion, live electronics and video.</p>
               <p>It began with a question. Reading about the history of techno, I came across one of the ideas behind it: turning the closed factories and abandoned plants of post-industrial Detroit into sound. What would the soundscape of humanity sound like, heard through its relationship with technology?</p>
               <p>The recital moves through four stages. It starts in nomadic times, when people lived off whatever their surroundings offered and transformed almost nothing. Then craft, when the hand begins to give shape to matter. Then the first industry, with machines that already run by themselves but whose mechanism is still visible. And finally the digital era, where the smallest gesture can generate almost any sound.</p>
               <p>The pieces are not played one after another: each one flows into the next through transitions, some in sound, some on video, and the recital is heard as a single piece. A fifth work closes it, gathering the material of the previous four together with video shot in my village. This is not a critique of technology, nor a nostalgic look back: these landscapes do not replace one another. They are all still sounding at once.</p>
             </div>
             <dl class="rk-fx">
+              <dt data-tw data-i18n="rk.dur">Duration</dt><dd data-tw data-i18n="rk.pp.dur">about 55 min</dd>
               <dt data-tw data-i18n="rk.prem">Premiere</dt><dd data-tw data-i18n="rk.pp.prem">HKB, Bern, June 2026</dd>
-              <dt data-tw data-i18n="rk.prog">Programme</dt>
-              <dd><ol class="rk-prog">
-                <li><span data-tw>María Amor</span><span class="rk-dots"></span><em data-tw>So primari</em></li>
-                <li><span data-tw>Lluís Pérez Villegas</span><span class="rk-dots"></span><em data-tw>Tonadas des fang</em></li>
-                <li><span data-tw>Gary Berger</span><span class="rk-dots"></span><em data-tw>31 mal lösen</em></li>
-                <li><span data-tw>Tibor Kovács</span><span class="rk-dots"></span><em data-tw>Zottel</em></li>
-                <li><span data-tw>Álvaro Ayuso</span><span class="rk-dots"></span><em data-tw>SaintLeo</em></li>
-              </ol></dd>
             </dl>
           </div>
           <div class="rk-media">
-            <img src="images/pinas-cartel.webp" srcset="images/pinas-cartel-480.webp 480w, images/pinas-cartel.webp 900w" sizes="(max-width: 600px) 92vw, 40vw" loading="lazy" alt="Piñas, platos y patches">
+            <!-- Como una funda de disco: cartel y programa. Al elegir una obra se abre el vídeo encima y el
+                 cartel se encoge; al pulsar el cartel, se vuelve a cerrar. Las obras: VIDEOS, en main.js. -->
+            <div class="ds" data-lista="pinas">
+              <div class="ds-v"><div><div class="video-wrap"><div class="lite" role="button" tabindex="0"><span class="play"></span></div></div></div></div>
+              <div class="ds-c">
+                <button class="ds-f" type="button" aria-label="Piñas, platos y patches"><i class="ds-cd" aria-hidden="true"></i><span class="ds-caja"><img src="images/pinas-cartel.webp" srcset="images/pinas-cartel-480.webp 480w, images/pinas-cartel.webp 900w" sizes="(max-width: 600px) 92vw, 40vw" loading="lazy" alt="Piñas, platos y patches"></span></button>
+                <div class="ds-l"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="rk-pan" id="rk-valvanera" data-pr="valvanera">
+        <div class="rk-pan rk-pan--ca" id="rk-valvanera" data-pr="valvanera">
           <div class="rk-info">
             <h3 data-tw>El silencio de Valvanera</h3>
             <p class="rk-me" data-tw data-i18n="rk.va.m">Concert-performance · history and crafts of La Rioja</p>
@@ -362,11 +374,11 @@
           </div>
         </div>
 
-        <div class="rk-pan" id="rk-marianito" data-pr="marianito">
+        <div class="rk-pan rk-pan--2v" id="rk-marianito" data-pr="marianito">
           <div class="rk-info">
             <h3 data-tw data-i18n="p1.h">Marianito Rojo</h3>
-            <p class="rk-me" data-tw data-i18n="rk.ma.m">Duo · trumpet &amp; electronics</p>
-            <p data-i18n="p1.p">A duo with trumpet player Carmen Llena focused on experimental performance and improvisation. The project moves between composed material and open forms, letting sound emerge through interaction and listening. Drawing from contemporary music, improvisation and jazz, we use live electronics to expand the acoustic instruments and allow real-time transformations.</p>
+            <p class="rk-me" data-tw data-i18n="rk.ma.m">Duo · trumpet, percussion &amp; live electronics</p>
+            <p data-i18n="p1.p">Trumpet, voice and percussion, with both of us on live electronics. Carmen Llena and I improvise freely and also start from written material, such as our version of <em>La Tarara</em>, a traditional Spanish song. We come from contemporary music, improvisation and jazz. The electronics stretch the acoustic instruments and change their sound while we play.</p>
             <dl class="rk-fx">
               <dt data-tw data-i18n="rk.with">With</dt><dd data-tw data-i18n="rk.ma.w">Carmen Llena, trumpet</dd>
             </dl>
@@ -384,16 +396,20 @@
           </div>
         </div>
 
-        <div class="rk-pan" id="rk-tibor" data-pr="tibor">
+        <div class="rk-pan rk-pan--2v" id="rk-tibor" data-pr="tibor">
           <div class="rk-info">
             <h3 data-tw data-i18n="p3.h">Tibor Kovács and Álvaro Ayuso</h3>
             <p class="rk-me" data-tw data-i18n="rk.ti.m">Duo · percussion &amp; modular synthesis</p>
-            <p data-i18n="p3.p">A duo focused on free improvisation, working with my hybrid percussion and electronics setup and Tibor's modular synthesis system, generally moving towards slower, atmospheric and drone-oriented sound worlds. We also created <em>SoL</em>, a performance project combining sound, light and distorted visual imagery.</p>
+            <p data-i18n="p3.p">A free improvisation duo: my percussion and electronics facing Tibor's modular system. We tend towards slow, atmospheric textures, close to drone. <em>SoL</em>, a performance of sound, light and distorted image, also came out of it.</p>
             <dl class="rk-fx">
               <dt data-tw data-i18n="rk.with">With</dt><dd data-tw data-i18n="rk.ti.w">Tibor Kovács, modular synthesis</dd>
             </dl>
           </div>
           <div class="rk-media">
+            <div>
+              <div class="video-wrap"><div class="lite" data-id="eTMeC6jxtAE" role="button" tabindex="0" aria-label="Play: Free Impro · Tibor Kovács and Álvaro Ayuso" style="background-image:url('https://i.ytimg.com/vi/eTMeC6jxtAE/maxresdefault.jpg')"><span class="play"></span></div></div>
+              <div class="rk-vc" data-i18n="rk.ti.v1">Free impro · HKB Fine Arts, Bern, 2026</div>
+            </div>
             <div>
               <div class="video-wrap"><div class="lite" data-id="H9Bu3Gw9veA" role="button" tabindex="0" aria-label="Play: SoL Trailer" style="background-image:url('https://i.ytimg.com/vi/H9Bu3Gw9veA/maxresdefault.jpg')"><span class="play"></span></div></div>
               <div class="rk-vc">SoL · trailer</div>
@@ -401,11 +417,11 @@
           </div>
         </div>
 
-        <div class="rk-pan" id="rk-paramo" data-pr="paramo">
+        <div class="rk-pan rk-pan--2v" id="rk-paramo" data-pr="paramo">
           <div class="rk-info">
             <h3 data-tw data-i18n="p2.h">Páramo 26005</h3>
             <p class="rk-me" data-tw data-i18n="rk.pa.m">Collective · open scores</p>
-            <p data-i18n="p2.p">I am a co-founder of the sound-creation collective Páramo 26005, together with Adrián Fuentes and Juls Ruiz. Within the project I perform as a musician and contribute to the compositional development of the pieces, as well as to the sonic conception of the work and the integration of live electronics.</p>
+            <p data-i18n="p2.p">A sound-creation collective I founded with Adrián Fuentes and Juls Ruiz. I play, take part in writing the pieces, and look after how they sound and how the live electronics come into them.</p>
             <dl class="rk-fx">
               <dt data-tw data-i18n="rk.with">With</dt><dd data-tw>Adrián Fuentes, Juls Ruiz</dd>
             </dl>
@@ -463,8 +479,11 @@
         <div class="bio-body" id="bio-body">
 
           <div class="bio-short" data-i18n-html="bio.short">
-            <p>Álvaro Ayuso (Logroño, 2000) is a percussionist, composer and sound artist based in Bern. His work starts from acoustic percussion and extends into live electronics and installation, combining digital tools, circuits and self-built devices. He is drawn to sound at an almost physical level: how it is generated, what can be altered from within, and how his software can read the playing itself to reshape the sound live. He also creates projects such as <em>Piñas, platos y patches</em> and <em>El silencio de Valvanera</em>, which he builds as a whole: writing the music, commissioning works that fit the concept and, at times, making the instruments.</p>
-            <p>He has worked with the ensemble Frames Percussion and with composers including Magnus Lindberg, Matthew Shlomowitz and Gary Berger; he has premiered works by Altin Volaj, María Amor, Tibor Kovács and Yido Chae, and has taken part as a performer in two editions of the Joan Guinjoan International Composition Prize. He has played at festivals such as Festival Actual (Logroño) and Les Jardins Musicaux (Cernier), and in venues such as the Teatre Nacional de Catalunya (Barcelona) and the Troubadour (London). His projects include Páramo 26005, a collective he co-founded that works with open scores; the duo Marianito Rojo with trumpeter Carmen Llena; and a free improvisation duo with composer Tibor Kovács. He trained at ESMUC in Barcelona and completed a Master in Percussion Performance at the Hochschule der Künste Bern, where he is now pursuing a second Master in Contemporary Arts Practice. He is a recipient of the Albert Hänggi Scholarship, the Coralma Foundation Scholarship, the Beca Inicia of the Logroño City Council and a grant from the XLII Muestra de Arte Joven en La Rioja.</p>
+            <p>Álvaro Ayuso (Logroño, Spain, 2000) is a percussionist, composer and sound artist based in Bern, Switzerland. He plays percussion with live electronics and with software he builds himself, which reads the way he plays and reshapes the sound live. He is drawn to sound at an almost physical level: how it is generated and what can be altered from within. His work also extends into installation, with circuits and devices of his own.</p>
+            <p>He also creates concerts he builds as a whole: he writes music, commissions works from other composers and, at times, makes the instruments. <em>Piñas, platos y patches</em> goes from pine cones and ceramic plates to digital synthesis. <em>El silencio de Valvanera</em> tells the history of La Rioja, the Spanish region he comes from, in one hour.</p>
+            <p>He improvises solo, in the duo Marianito Rojo with trumpeter Carmen Llena, and in a duo with composer Tibor Kovács on modular synthesis. He co-founded Páramo 26005, a collective that works with open scores.</p>
+            <p>He has premiered works by Altin Volaj, María Amor, Tibor Kovács, Lluís Pérez Villegas and Yido Chae, and has worked with the ensemble Frames Percussion and with composers including Magnus Lindberg, Matthew Shlomowitz and Gary Berger. He has played at Festival Actual (Logroño), Les Jardins Musicaux (Cernier), the Teatre Nacional de Catalunya (Barcelona) and the Troubadour (London).</p>
+            <p>He trained at ESMUC in Barcelona with Miquel Bernat and completed a Master in Percussion Performance at the Hochschule der Künste Bern, where he is now pursuing a second Master in Contemporary Arts Practice. He has received scholarships from the Albert Hänggi and Coralma foundations, the Beca Inicia of the Logroño City Council and a grant from the XLII Muestra de Arte Joven en La Rioja.</p>
           </div>
 
           <div class="bio-long" data-i18n-html="bio.long">
@@ -492,73 +511,18 @@
   <div class="page" id="page-media">
     <div class="content-section">
 
-      <div class="section-label" data-i18n="label.video">Video</div>
-      <div class="media-grid reveal">
-          <div class="media-item">
-            <div class="lite" data-id="uVQBb2PuSRA" role="button" tabindex="0" aria-label="Play: Gary Berger, 31 mal lösen"
-                 style="background-image:url('https://i.ytimg.com/vi/uVQBb2PuSRA/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m0.t">Gary Berger, 31 mal lösen</div>
-            <div class="media-meta" data-i18n="m0.m">For percussion and electronics · Piñas, platos y patches, HKB, Bern, 2026</div>
-          </div>
-          <div class="media-item">
-            <div class="lite" data-id="l7gCF2yeK_8" role="button" tabindex="0" aria-label="Play: Nicole Lizée, White Label Experiment"
-                 style="background-image:url('https://i.ytimg.com/vi/l7gCF2yeK_8/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m1.t">Nicole Lizée, White Label Experiment</div>
-            <div class="media-meta" data-i18n="m1.m">HKB Percussion, Bern</div>
-          </div>
-          <div class="media-item">
-            <div class="lite" data-id="gWSaYeWoHqw" role="button" tabindex="0" aria-label="Play: Yido Chae, Possessed (and they came all at once)"
-                 style="background-image:url('https://i.ytimg.com/vi/gWSaYeWoHqw/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m2.t">Yido Chae, Possessed (and they came all at once)</div>
-            <div class="media-meta" data-i18n="m2.m">Premiere · À suivre, Bern, 2026</div>
-          </div>
-          <div class="media-item">
-            <div class="lite" data-id="Eek16OJAyn4" data-start="522" role="button" tabindex="0" aria-label="Play: Joan Guinjoan International Composition Prize"
-                 style="background-image:url('https://i.ytimg.com/vi/Eek16OJAyn4/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m3.t">Joan Guinjoan International Composition Prize</div>
-            <div class="media-meta" data-i18n="m3.m">As a performer with the ensemble</div>
-          </div>
-          <div class="media-item">
-            <div class="lite" data-id="5wlV4x4biBU" role="button" tabindex="0" aria-label="Play: Cort Lippe, Duo for Cajón and Computer"
-                 style="background-image:url('https://i.ytimg.com/vi/5wlV4x4biBU/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m4.t">Cort Lippe, Duo for Cajón and Computer</div>
-            <div class="media-meta" data-i18n="m4.m">Percussion and live electronics</div>
-          </div>
-          <div class="media-item">
-            <div class="lite" data-id="lN92e2GRi54" role="button" tabindex="0" aria-label="Play: Philippe Manoury, Le livre des claviers IV"
-                 style="background-image:url('https://i.ytimg.com/vi/lN92e2GRi54/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m5.t">Philippe Manoury, Le livre des claviers IV</div>
-            <div class="media-meta" data-i18n="m5.m">Vibraphone</div>
-          </div>
-          <div class="media-item">
-            <div class="lite" data-id="0mbYYtP2RNo" role="button" tabindex="0" aria-label="Play: Charles Wuorinen, Janissary Music I"
-                 style="background-image:url('https://i.ytimg.com/vi/0mbYYtP2RNo/maxresdefault.jpg')">
-              <span class="play"></span>
-            </div>
-            <div class="media-title" data-i18n="m6.t">Charles Wuorinen, Janissary Music I</div>
-            <div class="media-meta" data-i18n="m6.m">Percussion solo</div>
-          </div>
+      <!-- Prensa y press kit van en la cabecera, para que se vean sin bajar. -->
+      <div class="section-label md-cab">
+        <span>Media</span>
+        <span class="md-links">
+          <a href="https://cadenaser.com/audio/1767969542867/" target="_blank" rel="noopener" data-i18n="md.ser">&gt; Interview, Cadena SER (Spanish)</a>
+          <a href="https://drive.google.com/drive/folders/1z0NdVS2NOtA8LWhPP30CrY9Uo-82XfF7" target="_blank" rel="noopener" data-i18n="md.kit">&gt; Press kit (Google Drive)</a>
+        </span>
       </div>
-
-      <div class="section-label section-label--next" data-i18n="label.press">Press</div>
-      <div class="card-grid reveal">
-        <a class="card" href="https://cadenaser.com/audio/1767969542867/" target="_blank" rel="noopener">
-          <span class="card-kind" data-i18n="c1.k">Interview</span>
-          <span class="card-title" data-i18n="c1.t">Cadena SER</span>
-          <span class="card-meta" data-i18n="c1.m">Radio · Spanish</span>
-        </a>
+      <!-- Mosaico de vídeos. NO se escriben aquí: están en VIDEOS, LISTAS y CATEGORIAS, en main.js. -->
+      <div class="md reveal" id="md">
+        <div class="md-cats" id="md-cats"></div>
+        <div class="md-grid" id="md-grid"></div>
       </div>
 
     </div>
@@ -568,7 +532,7 @@
   <div class="page" id="page-software">
     <div class="content-section">
       <div class="section-label">Software</div>
-      <p class="sw-intro reveal" data-i18n="sw.intro">Max for Live devices and Max patches, free. Signed, with guides in English and Spanish.</p>
+      <p class="sw-intro reveal" data-i18n="sw.intro">Max for Live devices and Max patches, free. Made by Álvaro Ayuso, with guides in English and Spanish.</p>
 
       <!-- Software (diseño S1, dic 2026): pads de sampler, uno por módulo.
            Los módulos NO se escriben aquí: están en la lista SOFTWARE de main.js,
@@ -580,7 +544,7 @@
             <div class="sw-pads" id="sw-pads"></div>
             <div class="sw-vel" aria-hidden="true"><u id="sw-vel"></u></div>
           </div>
-          <div class="sw-scr" id="sw-scr" aria-live="polite"></div>
+          <div class="sw-der"><div class="sw-scr" id="sw-scr" aria-live="polite"></div><div class="sw-mon" id="sw-mon" hidden></div></div>
         </div>
         <div id="sw-in"></div>
       </div>

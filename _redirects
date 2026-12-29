@@ -1,5 +1,6 @@
 # Cada sección de la web tiene su dirección; todas sirven la misma página.
 /projects  /index.html  200!
+/projects/*  /index.html  200!
 /work      /index.html  200!
 /agenda    /index.html  200!
 /bio       /index.html  200!

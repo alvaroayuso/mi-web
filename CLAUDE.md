@@ -39,7 +39,7 @@ Idioma actual: **inglés**. Secciones, en orden:
 4. **Projects** — rack de módulos (bloque `.rk-*`), con el solo de free impro como módulo negro («Free Impro Solo»,
    antes Hybrid Percussion Set; enlaza el dossier y el tech rider, que están en `files/`).
 4b. **Agenda** — Próximos en pads y Pasados en cinta de cassette (ver abajo).
-5. **Media** — rejilla de vídeos + prensa. El press kit se retiró el 29 dic 2026 hasta actualizarlo.
+5. **Media**: mosaico de vídeos con filtro por categorías, prensa y press kit (ver «Vídeos», abajo).
 5. **About** — bio en inglés.
 6. **Contact** — email + enlaces (YouTube, Instagram, Bandcamp).
 
@@ -188,3 +188,22 @@ Editar → revisar → `git add .` → `git commit -m "mensaje corto y claro"` �
   para que las rutas relativas (images/, software/...) partan siempre de la raíz.
 - La antigua `/#software` sigue funcionando. Para añadir una sección: id en `PAGINAS`, título en `TITULOS`,
   línea en `_redirects` y en `sitemap.xml`.
+
+## Vídeos: Media, Piñas y reel (29 dic 2026)
+- Los vídeos de Media y de la ficha de Piñas se definen **una sola vez** en `VIDEOS` (`main.js`): autor, título,
+  id de YouTube, duración, lugar y año (`m`), categoría (`c`, una sola) y etiquetas de la portada (`e`: estreno, encargo).
+- `LISTAS` dice cuáles salen en cada sitio y en qué orden (`media`, `pinas`). `CATEGORIAS` son los pads de Media:
+  impro y grupos, obra propia, repertorio contemporáneo. Pocas a propósito (Álvaro, 29 dic).
+- **Añadir un vídeo** = una línea en `VIDEOS` y su nombre en `LISTAS`. Ocultos en YouTube se ven; privados, no.
+- **Media** (`.md-*`): mosaico de portadas en gris con líneas de pantalla; la casilla pulsada se abre a todo lo ancho
+  en su sitio. Entrevista y press kit van en la cabecera. El teaser del solo no sale en Media, solo en su ficha.
+- **Piñas** (`.ds-*`): caja de CD (el disco gira con el vídeo abierto) y programa. Al elegir obra se abre el vídeo y el cartel se encoge;
+  pulsar el cartel lo cierra.
+- **Software**: el campo `video` de un módulo enseña un reel vertical en `#sw-mon`, junto a la pantalla. Lo llevan
+  Transient Detector y MidiVideoControl.
+- Portada: el texto «Watch the trailer» (`#hero-play`) baja al tráiler y lo arranca.
+- Press kit: enlace a la carpeta de Drive (abierta por enlace). Si cambia la bio de la web, cambiar también los Word de esa carpeta.
+- Projects va en Estilo 1: ficha en hueso con cabeceras negras. Los colores se invierten con las variables dentro de `.rk-pan`; no poner colores sueltos.
+- Al salir de una página o cambiar de vídeo se para el que suena (`pararVideos`).
+- Cada proyecto tiene su dirección: `/projects/solo`, `pinas`, `valvanera`, `marianito-rojo`, `tibor-kovacs`,
+  `paramo` (objeto `PROYECTOS`; `_redirects` lleva `/projects/*`). `/projects` abre el solo.
