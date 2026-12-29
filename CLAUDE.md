@@ -36,9 +36,10 @@ Idioma actual: **inglés**. Secciones, en orden:
 2. **Galería** — fotos en columnas (masonry) que aparecen al hacer scroll.
 3. **Work** — mosaico de obras (SaintLeo, Tom Cage, Manta, Early Experiments): casillas con
    fotograma y título en VT323; al pulsar se abre la ficha debajo de la fila (ver abajo).
-4. **Projects** — rack de módulos (bloque `.rk-*`), con el Hybrid Percussion Set ya dentro.
+4. **Projects** — rack de módulos (bloque `.rk-*`), con el solo de free impro como módulo negro («Free Impro Solo»,
+   antes Hybrid Percussion Set; enlaza el dossier y el tech rider, que están en `files/`).
 4b. **Agenda** — Próximos en pads y Pasados en cinta de cassette (ver abajo).
-5. **Media** — rejilla de vídeos + prensa y press kit.
+5. **Media** — rejilla de vídeos + prensa. El press kit se retiró el 29 dic 2026 hasta actualizarlo.
 5. **About** — bio en inglés.
 6. **Contact** — email + enlaces (YouTube, Instagram, Bandcamp).
 
@@ -106,7 +107,7 @@ Los textos van en `index.html` (inglés, en `.bio-short` y `.bio-long`) y en el 
   Se repinta al cambiar de idioma. El HTML de `#ag-past` es solo respaldo si el JS falla.
 - Solo fecha, título, sala y ciudad. Sin línea de rol, sin recuentos, sin enlaces. Lomo liso.
 - Letras: VT323 en toda la agenda; los números de los pads en **Jersey 10** (más legible).
-- Algunas fechas pasadas son aproximadas (solo se sabía el mes); decisión de Álvaro, 8 dic 2026.
+- Si solo se sabe el mes, la fecha se escribe `AAAA-MM` y sale como `05.26`. No inventar el día (29 dic 2026).
 
 ## Work (dic 2026, diseño O9)
 - Cada obra = una casilla `.mz-tile` + una ficha `.mz-pan`, emparejadas por `data-obra`. El
@@ -136,6 +137,10 @@ Los textos van en `index.html` (inglés, en `.bio-short` y `.bio-long`) y en el 
 ## Menú en móvil (dic 2026)
 Por debajo de 600px los enlaces se pliegan tras un botón de tres rayas (`#nav-toggle`) junto al
 nombre; EN/ES se queda arriba a la derecha. En ordenador no cambia nada.
+
+Repaso móvil 2 (29 dic 2026): bloque al final de `styles.css`, casi todo en `max-width: 600px`;
+`esMovil()` en `main.js` usa el mismo corte. En móvil las fichas con vídeo van título, vídeo y
+texto, y Software enseña seis pads.
 
 ## Tareas pendientes (roadmap)
 - [x] ~~**SaintLeo**: vídeo~~ — incrustado el 8 dic 2026 (YouTube NcjBR7J_BP0).

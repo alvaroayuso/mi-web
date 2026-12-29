@@ -487,15 +487,15 @@
     @media (prefers-reduced-motion: reduce) { .mz-tile img { transition: none; } }
 
     /* ── Projects: rack de módulos (diseño P2, dic 2026) ──
-       Cada proyecto es un módulo hueso en un rack; el set híbrido es el módulo
+       Cada proyecto es un módulo hueso en un rack; el solo de free impro es el módulo
        negro de la izquierda y sus cables van a los proyectos donde suena.
        En móvil el rack se desliza de lado para que los cables no se crucen. */
     .rk { max-width: 1400px; }
     .rk-scroll { overflow-x: auto; scroll-snap-type: x proximity; }
     .rk-inner { position: relative; padding-bottom: 104px; min-width: 100%; }
-    .rk-rail { display: flex; gap: 4px; background: #121212; padding: 6px; border-top: 3px solid #222; border-bottom: 3px solid #222; }
+    .rk-rail { display: flex; width: fit-content; max-width: 100%; gap: 4px; background: #121212; padding: 6px; border-top: 3px solid #222; border-bottom: 3px solid #222; }
     .rk-mo {
-      all: unset; box-sizing: border-box; position: relative; flex: var(--hp) 1 0; min-width: 96px; height: 260px;
+      all: unset; box-sizing: border-box; position: relative; flex: 0 1 auto; width: calc(var(--hp) * 44px); min-width: 96px; height: 260px;
       background: var(--fg); color: var(--bg); cursor: pointer; padding: 16px 10px 10px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
       scroll-snap-align: start; transition: background 0.2s;
@@ -548,12 +548,14 @@
       background: repeating-linear-gradient(0deg, rgba(236,233,225,0.04) 0 2px, transparent 2px 4px);
       transition: background 0.15s, color 0.15s;
     }
+    .rk-btns { display: flex; flex-wrap: wrap; gap: 0 10px; }
     .rk-bc::after { content: "_"; animation: rk-bl 0.9s steps(1) infinite; }
     .rk-bc:hover, .rk-bc:focus-visible { background: var(--fg); color: var(--bg); }
     .rk-typing .rk-cur::after { content: "_"; font-family: 'VT323', monospace; animation: rk-bl 0.9s steps(1) infinite; }
     @keyframes rk-bl { 50% { opacity: 0; } }
     @media (max-width: 700px) {
       .rk-inner { width: max-content; }
+      .rk-rail { max-width: none; }
       .rk-rail .rk-mo { flex: none; width: calc(var(--hp) * 30px); }
       .rk-pan { grid-template-columns: 1fr; }
     }
@@ -641,3 +643,78 @@
     /* Work: títulos del mosaico que caben en casillas estrechas. */
     @media (max-width: 600px) { .mz-t { font-size: 21px; overflow-wrap: anywhere; } }
     @media (hover: none) { .gallery figcaption { display: none; } }
+
+    /* ══ Repaso móvil 2 (29 dic 2026) ══
+       Todo va dentro de media queries: en ordenador no cambia nada. */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    /* En pantallas táctiles el :hover se queda pegado después de tocar. */
+    @media (hover: none) {
+      .mz-tile:not([aria-pressed="true"]):hover img { filter: grayscale(1) brightness(0.55); }
+      .rk-mo:not(.rk-mo--src):not([aria-pressed="true"]):hover { background: var(--fg); }
+    }
+    @media (max-width: 600px) {
+      /* Mismo margen lateral para el menú, las secciones y el pie. */
+      nav { padding: 0.5rem 1.25rem; row-gap: 0; font-size: 0.86rem; }
+      .hero { padding: 1.25rem; }
+      .content-section, .teaser-sec { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .content-section { padding-top: 5.75rem; padding-bottom: 4rem; }
+      .section-label { margin-bottom: 1.6rem; padding-bottom: 0.9rem; }
+      footer { padding: 1.8rem 1.25rem; }
+
+      /* Zonas de toque de 44px, sin agrandar lo que se ve. */
+      .nav-name { display: inline-flex; align-items: center; min-height: 44px; }
+      .nav-toggle { width: 44px; height: 44px; padding: 0 11px; margin-left: 0.3rem; }
+      .lang-switch { min-height: 44px; min-width: 60px; align-items: center; justify-content: flex-end; }
+      .nav-links { font-size: 0.95rem; }
+      .nav-links a { padding: 0.65rem 0; }
+      .bio-toggle { min-height: 48px; font-size: 0.85rem; }
+      .contact .links { display: flex; flex-wrap: wrap; font-size: 0.9rem; margin-top: 0.8rem; }
+      .contact .links a { padding: 0.7rem 0; }
+      .contact p a { display: inline-block; padding: 0.55rem 0 0.2rem; font-size: 1.1rem; }
+
+      /* El texto pasaba por debajo del menú y se mezclaban: fondo casi opaco. */
+      nav::before { bottom: -1.2rem; background: linear-gradient(to bottom, rgba(11,11,11,0.94) 60%, rgba(11,11,11,0)); }
+
+      nav.menu-open::before { background: rgba(11,11,11,0.985); }
+
+      /* Portada: alto real de la pantalla (sin contar la barra del navegador) y
+         un oficio por línea, que se cortaba dejando un punto colgando. */
+      .hero { min-height: 100svh; }
+      .bg-video { height: 100lvh; }
+      .sep-rol { display: block; height: 0; overflow: hidden; }
+
+      /* Textos que quedaban por debajo de 13px. */
+      .media-item .media-title { font-size: 1rem; }
+      .media-item .media-meta, .card-kind, .card-meta { font-size: 0.82rem; }
+      .rk-ty { font-size: 13px; }
+      .card { min-height: 130px; }
+
+      /* Bio: la foto a todo el ancho, no a medias. */
+      .bio-layout { gap: 1.6rem; }
+      .bio-photo { max-width: none; }
+      .bio-photo img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+      /* Projects: el rack llega a los bordes de la pantalla. */
+      .rk-scroll { margin: 0 -1.25rem; padding: 0 1.25rem; scroll-padding: 0 1.25rem; }
+      .rk-inner { padding-bottom: 84px; }
+
+      /* Fichas con vídeo (Projects y Work): título, vídeo y después el texto. */
+      .rk-pan:has(.video-wrap), .mz-pan:has(.video-wrap) { row-gap: 0; }
+      .rk-pan:has(.video-wrap) > .rk-info, .mz-pan:has(.video-wrap) > .mz-info { display: contents; }
+      .rk-pan:has(.video-wrap) > .rk-info > *, .mz-pan:has(.video-wrap) > .mz-info > * { order: 2; }
+      .rk-pan:has(.video-wrap) > .rk-info > h3, .rk-pan:has(.video-wrap) > .rk-info > .rk-me, .mz-pan:has(.video-wrap) > .mz-info > h3 { order: 0; }
+      .rk-pan:has(.video-wrap) > .rk-media, .mz-pan:has(.video-wrap) > .mz-media { order: 1; margin-bottom: 1.3rem; }
+      .rk-info > .rk-bc { justify-self: start; }
+      .mz-pan { padding-left: 0; padding-right: 0; }
+
+      /* Agenda: la fecha más tenue, para que se lea primero el concierto. */
+      .ag-d { color: var(--fg-faint); }
+      .ag-pad { min-height: 118px; }
+
+      /* Software: seis pads grandes en vez de ocho pequeños (los dos que se
+         quitan están apagados). */
+      .sw-pads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sw-pad.off:nth-child(n+7) { display: none; }
+      .sw-pad b { font-size: max(13px, 15.5cqi); }
+      .sw-intro { margin-top: 0; margin-bottom: 1.4rem; }
+    }
